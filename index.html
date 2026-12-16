@@ -516,6 +516,65 @@ body.book #top section.pgw{background:var(--paper)}
 .kick:hover,.dstamp:hover,.stamp:hover{animation:wig .4s ease 2}
 @media(hover:none){.toc a:active,.polaroid:active,.val:active,.facts>div:active{animation:wig .45s ease}}
 @media(prefers-reduced-motion:reduce){.rv,.tp,.hw{opacity:1!important;translate:none!important;scale:1!important;transition:none!important}.hw{clip-path:none!important}}
+
+
+/* passport stamps */
+.stamps{background:var(--paper)}
+.stampgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,34px);padding-top:18px}
+.stp{--c:var(--tomato);border:3px solid var(--c);color:var(--c);padding:16px 12px 14px;text-align:center;position:relative;background:color-mix(in srgb,var(--c) 6%,transparent);outline:1.5px dashed var(--c);outline-offset:-9px;mix-blend-mode:multiply}
+.stp.round{border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center}
+.stp small{display:block;font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.stp b{display:block;font:400 clamp(24px,2.6vw,34px)/1 var(--disp);text-transform:uppercase;margin:6px 0 4px}
+.stp em{display:block;font:600 18px var(--hand)}
+.stampgrid .stp:nth-child(4n+1){rotate:-6deg}.stampgrid .stp:nth-child(4n+2){rotate:4deg;translate:0 12px}.stampgrid .stp:nth-child(4n+3){rotate:-2deg}.stampgrid .stp:nth-child(4n){rotate:7deg;translate:0 -8px}
+.stamps .proofnote{margin-top:34px}
+/* bookshelf */
+.shelf{background:var(--sky)}
+.books{display:flex;align-items:flex-end;gap:10px;padding:30px 0 0;border-bottom:14px solid var(--cobalt);flex-wrap:wrap}
+.bk{--c:var(--tomato);background:var(--c);color:var(--paper);width:clamp(66px,8vw,96px);height:clamp(300px,34vw,380px);writing-mode:vertical-rl;display:flex;align-items:center;justify-content:space-between;padding:16px 0;box-shadow:inset -8px 0 0 rgb(0 0 0 / .14),inset 0 10px 0 rgb(255 255 255 / .12)}
+.bk b{font:400 clamp(17px,1.9vw,24px)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.bk span{font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.bk.tilt{rotate:8deg;transform-origin:bottom left;margin-left:24px}
+.bk.ghost{background:transparent;border:3px dashed var(--cobalt);color:var(--cobalt);box-shadow:none}
+.booknotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}
+.booknotes div{background:var(--paper);padding:18px 20px;box-shadow:4px 4px 0 var(--ink)}
+.booknotes h3{font:400 26px/1.05 var(--disp);text-transform:uppercase;margin:0 0 4px}
+.booknotes p{margin:0 0 10px;font-style:italic}
+/* bloopers */
+.bloopers{background:var(--ink);color:var(--paper)}
+.bloopers .ch h2 i{color:var(--lemon)}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:26px 0;background:repeating-linear-gradient(90deg,transparent 0 14px,var(--paper) 14px 26px) top/100% 12px no-repeat,repeating-linear-gradient(90deg,transparent 0 14px,var(--paper) 14px 26px) bottom/100% 12px no-repeat}
+.take{background:#3d1f33;border:2px solid var(--lemon);padding:20px;margin:8px 0}
+.take .cl{display:inline-block;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--lemon);color:var(--ink);padding:3px 8px;margin-bottom:12px}
+.take h3{font:400 24px/1.05 var(--disp);text-transform:uppercase;margin:0 0 10px}
+.take dl{margin:0}.take dt{font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--lilac);margin-top:10px}.take dd{margin:4px 0 0}
+.bloopers .proof{color:var(--lemon)}
+@media(max-width:900px){.stampgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.reel{grid-template-columns:1fr}}
+@media(max-width:900px){.booknotes{grid-template-columns:1fr 1fr}}@media(max-width:600px){.booknotes{grid-template-columns:1fr}.books{gap:5px}.bk{width:46px;height:250px;padding:10px 0}.bk b{font-size:15px}.bk span{font-size:8px}.bk.tilt{margin-left:10px}}
+
+/* bay area postcard */
+.bay{background:var(--lilac)}
+.postcard{display:grid;grid-template-columns:1.25fr 1fr;background:var(--paper);box-shadow:8px 8px 0 var(--ink);rotate:-1deg;margin-top:20px;max-width:1040px}
+.postcard .pic{background:linear-gradient(180deg,#f4a988 0 52%,#c2385f 52% 54%,#5e2a4f 54%);position:relative;min-height:340px;overflow:hidden}
+.postcard .pic svg{position:absolute;inset:auto 0 0 0;width:100%;height:auto}
+.postcard .pic b{position:absolute;left:22px;top:18px;font:400 clamp(34px,5vw,64px)/.9 var(--disp);text-transform:uppercase;color:var(--paper);text-shadow:3px 3px 0 var(--tomato)}
+.postcard .pic b i{display:block;font:italic 400 .45em var(--serif);text-transform:none;text-shadow:none;color:var(--ink)}
+.postcard .msg{padding:26px 26px 22px;border-left:2px dashed var(--mut);position:relative;font:600 22px/1.3 var(--hand);color:var(--ink)}
+.postcard .msg .pst{position:absolute;right:18px;top:16px;width:70px;height:84px;border:3px dotted var(--tomato);background:var(--pink);display:grid;place-items:center;font:700 10px var(--sans);letter-spacing:.1em;color:var(--tomato);text-align:center;rotate:4deg}
+.postcard .msg p{margin:0 86px 12px 0}
+.postcard .msg p+p{margin-right:0}
+.postcard .msg .to{border-bottom:1.5px solid var(--mut);margin-top:14px;padding-bottom:4px}
+.baylist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.baylist div{background:var(--paper);padding:16px 18px;border-top:6px solid var(--tomato)}
+.baylist h3{font:400 22px/1.05 var(--disp);text-transform:uppercase;margin:0 0 6px}
+@media(max-width:800px){.postcard{grid-template-columns:1fr}.postcard .msg{border-left:0;border-top:2px dashed var(--mut)}.baylist{grid-template-columns:1fr}}
+/* first-person scribbles */
+.fp{display:block;height:auto;width:fit-content;max-width:min(360px,88%);margin:18px 0 26px auto;padding:16px 20px 12px;background:#fffaf2;color:var(--ink);font:600 25px/1.2 var(--hand);rotate:-2deg;position:relative;box-shadow:3px 5px 0 rgb(0 0 0 / .22);clip-path:polygon(0 4%,6% 0,20% 3%,38% 0,55% 3%,72% 0,90% 2%,100% 0,98% 30%,100% 62%,97% 100%,78% 97%,60% 100%,40% 97%,22% 100%,4% 97%,0 70%,2% 36%)}
+.fp::before{content:"";position:absolute;inset:auto 12px 10px 12px;height:2px;background:repeating-linear-gradient(90deg,var(--tomato) 0 6px,transparent 6px 10px);opacity:.35}
+.fp b{display:block;font:700 18px var(--hand);color:var(--tomato);margin-top:6px;text-align:right}
+.fp .dt{position:absolute;top:-2px;left:12px;font:700 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--tomato);color:var(--paper);padding:2px 6px;rotate:2deg}
+.fp:nth-of-type(2n){rotate:1.6deg}
+@media(max-width:760px){.fp{margin-inline:auto;font-size:22px}}
 </style>
 </head>
 <body>
@@ -763,6 +822,40 @@ body.book #top section.pgw{background:var(--paper)}
  </div>
 </section>
 
+<section class="band stamps" id="stamps" data-c="var(--tomato)">
+ <div class="wrap">
+  <div class="ch"><h2 class="ransom" data-ransom="Passport stamps">Passport stamps</h2><p>Made in India, smitten with the Bay Area, and rarely in one place for long. Some people collect fridge magnets. Akarshi collects time zones.</p></div>
+  <div class="stampgrid" id="stampgrid"></div>
+  <p class="proofnote"><span class="proof">one line per place: the best meal, the best memory, or the moment it changed how she sees things</span></p>
+ </div>
+</section>
+
+<section class="band bay" id="bay" data-c="var(--cobalt)">
+ <div class="wrap">
+  <div class="ch"><h2 class="ransom" data-ransom="Postcard from the Bay">Postcard from the Bay</h2><p>Of every stamp in the passport, one got the heart. Some people go to the Bay Area for the weather. Akarshi fell for the energy: a valley where a garage idea can turn into a company, where the table next to you at the coffee shop is building something, and where curiosity is the local currency.</p></div>
+  <div class="postcard">
+   <div class="pic"><b>Greetings from<i>Silicon Valley</i></b><svg viewBox="0 0 600 220" aria-hidden="true"><path d="M0 150 Q80 110 160 140 T330 120 T600 135 V220 H0Z" fill="#2e1426" opacity=".55"/><g stroke="#c2385f" stroke-width="9" fill="none"><path d="M120 200 V60 M420 200 V60"/><path d="M0 120 Q120 60 120 60 Q270 175 420 60 Q520 110 600 120"/></g><g stroke="#c2385f" stroke-width="3"><path d="M150 80 V130 M190 105 V150 M230 122 V160 M270 128 V160 M310 122 V160 M350 105 V150 M390 80 V130 M60 92 V130 M30 110 V130 M480 92 V130 M540 108 V130"/></g><rect x="0" y="160" width="600" height="10" fill="#c2385f"/><path d="M0 182 Q150 172 300 184 T600 180 V220 H0Z" fill="#5e2a4f"/></svg></div>
+   <div class="msg"><span class="pst">THE<br>BAY<br>♥</span><p>Dear Bay Area,</p><p><span class="proof">Akarshi writes this one: what the Bay felt like the first time, and why it stuck</span></p><p class="to">With love, A.</p></div>
+  </div>
+  <div class="baylist"><div><h3>The pull</h3><span class="proof">what drew her to the valley</span></div><div><h3>Favourite spot</h3><span class="proof">a café, a trail, a view</span></div><div><h3>Best Bay moment</h3><span class="proof">the story she tells everyone</span></div></div>
+ </div>
+</section>
+
+<section class="band shelf" id="shelf" data-c="var(--cobalt)">
+ <div class="wrap">
+  <div class="ch"><h2 class="ransom" data-ransom="The bookshelf">The bookshelf</h2><p>Five books with a permanent spot, and they have a lot in common: kindness, second chances, and the people who quietly change us. Read them in order and you'll have a fair idea of what Akarshi believes.</p></div>
+  <div class="books"><div class="bk" style="--c:var(--tomato)"><b>Tuesdays with Morrie</b><span>Mitch Albom</span></div><div class="bk" style="--c:var(--cobalt)"><b>The Five People You Meet in Heaven</b><span>Mitch Albom</span></div><div class="bk" style="--c:#8e3b66"><b>The Midnight Library</b><span>Matt Haig</span></div><div class="bk" style="--c:var(--ink)"><b>A Man Called Ove</b><span>Fredrik Backman</span></div><div class="bk" style="--c:var(--lemon);color:var(--ink)"><b>The Boy, the Mole, the Fox and the Horse</b><span>Charlie Mackesy</span></div><div class="bk ghost tilt"><b>Up next</b><span>on the pile</span></div></div>
+  <div class="booknotes"><div><h3>Tuesdays with Morrie</h3><p>A student, his old professor and the lessons that matter most.</p><span class="proof">why it stuck with her, in a line or two</span></div><div><h3>The Five People You Meet in Heaven</h3><p>Every life touches others in ways we never see.</p><span class="proof">why it stuck with her, in a line or two</span></div><div><h3>The Midnight Library</h3><p>Every life you could have lived, and the one worth choosing.</p><span class="proof">why it stuck with her, in a line or two</span></div><div><h3>A Man Called Ove</h3><p>A grumpy neighbour, a new family next door, and a heart that opens.</p><span class="proof">why it stuck with her, in a line or two</span></div><div><h3>The Boy, the Mole, the Fox and the Horse</h3><p>Kindness, courage and friendship, drawn in ink.</p><span class="proof">why it stuck with her, in a line or two</span></div></div>
+ </div>
+</section>
+
+<section class="band bloopers" id="bloopers" data-c="var(--ink)">
+ <div class="wrap">
+  <div class="ch"><h2 class="ransom" data-ransom="Bloopers and lessons">Bloopers and lessons</h2><p>Every do-it-all has a few didn't-quite-do-it moments. Here are hers, unedited, plus what each one taught her. Roll the tape.</p></div>
+  <div class="reel" id="reel"></div>
+ </div>
+</section>
+
 <section class="band dish" id="dish" data-c="var(--tomato)">
  <div class="wrap">
   <div class="ch"><h2 class="ransom" data-ransom="The dish">The dish</h2><p>Dishing on food this time, not people. Pull up a chair: here is the menu of what Akarshi craves, plus a few quick-fire questions.</p></div>
@@ -829,7 +922,7 @@ $('tick').innerHTML=tk+tk;
 
 const toc=[["","#grind","The daily grind","Discipline, persistence, hard work","var(--ink)"],["","#profile","Why people love working with her","Ask around","var(--lemon)"],["","#works","How she works","A recipe for a project, well done","var(--pink)"],["","#manual","The user manual","Getting the best out of Akarshi","var(--sky)"],["","#wom","Word of mouth","Colleagues speak","var(--lilac)"],["","#overheard","Overheard at work","What she does, and how","var(--tomato)"],["","#fame","Hall of fame","Awards and honours","var(--mint)"],["","#matters","What matters","Her short list","var(--lemon)"],["","#thinks","How she thinks","Inside the thought bubbles","var(--lilac)"],["","#letter","A word from the editor","Why this issue, and the verdict","var(--sky)"],
  ...F.map(f=>["","#"+f.id,f.hl+" "+f.sub,"She cares about "+f.w,f.bg]),
- ["","#oped","Hot takes","Strong opinions, served warm","var(--pink)"],["","#archive","Paper trail","Articles, papers, projects","var(--sky)"],["","#road","Conference call","Conferences and takeaways","var(--pink)"],["","#clock","Off the clock","Fitness, dance, giving back","var(--mint)"],["","#dish","The dish","Cravings and quick-fire questions","var(--tomato)"]].map((t,i)=>{t[0]=String(i+1).padStart(2,"0");return t});
+ ["","#oped","Hot takes","Strong opinions, served warm","var(--pink)"],["","#archive","Paper trail","Articles, papers, projects","var(--sky)"],["","#road","Conference call","Conferences and takeaways","var(--pink)"],["","#clock","Off the clock","Fitness, dance, giving back","var(--mint)"],["","#stamps","Passport stamps","India to the Bay Area, and back","var(--pink)"],["","#bay","Postcard from the Bay","A love letter to Silicon Valley","var(--lilac)"],["","#shelf","The bookshelf","Five books that stuck","var(--sky)"],["","#bloopers","Bloopers and lessons","Where it went wrong, and what she learned","var(--ink)"],["","#dish","The dish","Cravings and quick-fire questions","var(--tomato)"]].map((t,i)=>{t[0]=String(i+1).padStart(2,"0");return t});
 $('toc').innerHTML=toc.map((t,i)=>`<a href="${t[1]}" class="${[0,9,10,23].includes(i)?'big':''}" style="--c:${t[4]};${['var(--ink)','var(--cobalt)','var(--tomato)'].includes(t[4])?'color:var(--paper)':''}"><b>${t[0]}</b><span>${t[2]}</span><small>${t[3]}</small></a>`).join('');
 
 const A=[["The owner","From blank page to pager","Design doc, test plan, launch and the 3 a.m. page. One name on all of it.","var(--lemon)"],["The writer","Thinks in full sentences","Design docs and runbooks that let a whole team move faster.","var(--pink)"],["The bridge","Brings the room along","Changes that cross a dozen teams, and the patience to land every one.","var(--mint)"],["The multiplier","Makes everyone faster","Tools, automation and AI helpers that take the tedious work off other plates.","var(--sky)"]];
@@ -850,6 +943,8 @@ draw('all');
 document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs [role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));draw(b.dataset.k)}));
 sp.addEventListener('click',()=>{const o=pile.classList.toggle('open');sp.setAttribute('aria-expanded',o);sp.textContent=o?'Stack it back':'Spread the pile'});
 
+$('stampgrid').innerHTML=[["India","Home base","where it all started","var(--tomato)",1],["Singapore","Asia","",'var(--cobalt)',0],["Hong Kong","Asia","","#8e3b66",1],["Australia","Down under","","var(--tomato)",0],["Rome","Italy","","var(--cobalt)",0],["South Africa","Africa","","#8e3b66",1],["Columbus","Ohio, USA","","var(--tomato)",0],["Bay Area","California, USA","her favourite","var(--cobalt)",1]].map(t=>`<div class="stp${t[4]?' round':''}" style="--c:${t[3]}"><small>${t[1]}</small><b>${t[0]}</b>${t[2]?`<em>${t[2]}</em>`:''}</div>`).join('');
+$('reel').innerHTML=[1,2,3].map(n=>`<article class="take"><span class="cl">Take ${n}</span><h3>${P}the blooper, in a few words</span></h3><dl><dt>What happened</dt><dd>${P}the short, honest version</span></dd><dt>The lesson</dt><dd>${P}what she does differently now</span></dd></dl></article>`).join('');
 $('pols').innerHTML=[["Fitness","var(--tomato)","the routine, the reason"],["Dance","var(--cobalt)","where the music goes"],["Giving back","#8e3b66","where she volunteers, and why"]].map(p=>`<figure class="polaroid" style="--c:${p[1]};margin:0"><span class="tape"></span><div class="ph"><span>${p[0]}</span></div><figcaption class="cap">${p[0]}</figcaption><div class="note">${P}${p[2]}</span></div></figure>`).join('');
 
 $('bubs').innerHTML=[0,1,2].map(()=>`<figure class="bub" style="margin:0">${P}a few words from someone who has shipped with Akarshi</span><small>Name, role</small></figure>`).join('');
@@ -899,15 +994,26 @@ $('thoughts').innerHTML=[["Who is this for?","The first question, every time. Fe
 
 {const g=document.getElementById('tgrid');if(g){let h='';for(let k=0;k<56;k++){const miss=[9,23,40].includes(k);h+=`<i class="${miss?'miss':'on'}" style="--d:${k}"></i>`}g.innerHTML=h}}
 
+/* first-person scribbles in Akarshi's voice: drafts until she confirms */
+{const SC=[
+ ["grind","Talent opens the door. Showing up every single day is what keeps it open.",1],
+ ["profile","I pick my people and my projects. And when I'm in, I'm all in.",1],
+ ["f7","Each one, teach one. If I learned it, you should get to learn it too.",1],
+ ["f8","No experience needed. If you can walk, you can dance.",1]
+];
+SC.forEach(([id,t,draft])=>{const sec=document.getElementById(id);if(!sec)return;const host=sec.querySelector('.ch')||sec.querySelector('.care');if(!host)return;
+ const a=document.createElement('aside');a.className='fp'+(draft?' draft':'');a.innerHTML=(draft?'<span class="dt">draft</span>':'')+t+'<b>— Akarshi</b>';
+ host.insertAdjacentElement(host.classList.contains('care')?'beforebegin':'afterend',a)})}
+
 /* ---------- live build: hide anything still waiting on Akarshi ---------- */
 if(document.documentElement.classList.contains('live')){
  const rm=el=>el&&el.remove();
- ['wom','oped','dish','overheard'].forEach(id=>{rm(document.getElementById(id));document.querySelectorAll(`a[href="#${id}"]`).forEach(rm)});
+ ['wom','oped','dish','overheard','bloopers','bay'].forEach(id=>{rm(document.getElementById(id));document.querySelectorAll(`a[href="#${id}"]`).forEach(rm)});
  document.querySelectorAll('.qa .proof').forEach(p=>rm(p.closest('.qa>div')));
  document.querySelectorAll('.qa').forEach(q=>{if(!q.children.length)rm(q)});
  document.querySelectorAll('.pull .proof').forEach(p=>rm(p.closest('.pull')));
  document.querySelectorAll('.via .proof').forEach(p=>rm(p.closest('.via')));
- document.querySelectorAll('.gr-story,.proofnote,.rnote,.dstamp,.mini').forEach(rm);
+ document.querySelectorAll('.gr-story,.proofnote,.rnote,.dstamp,.mini,.fp.draft').forEach(rm);
  document.querySelectorAll('.pile .card').forEach(c=>{if(c.querySelector('h3 .proof'))rm(c)});
  document.querySelectorAll('dd .proof').forEach(p=>{const dd=p.closest('dd');p.remove();
   if(!dd.textContent.trim())rm(dd.closest('div'));else dd.textContent=dd.textContent.replace(/,? and\s*$/,'').replace('Curiosity, good problems','Curiosity and good problems')});
