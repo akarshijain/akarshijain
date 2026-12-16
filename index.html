@@ -254,7 +254,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .mentor b{display:block;font:clamp(32px,3.4vw,48px)/1 var(--disp);text-transform:uppercase}
 .mentor p{font:400 17px/1.5 var(--sans);margin-top:8px;max-width:none}
 .road{background:var(--sky)}
-.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);padding-top:70px}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;gap:clamp(20px,3vw,44px);padding-top:70px}
 .bdg{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);padding:0 0 22px;text-align:center}
 .bdg::before{content:"";position:absolute;left:50%;top:-74px;width:4px;height:70px;background:repeating-linear-gradient(var(--c) 0 8px,var(--ink) 8px 10px);translate:-50% 0}
 .bdg .hole{display:block;width:44px;height:10px;border-radius:6px;background:var(--ink);margin:14px auto 0}
@@ -887,7 +887,7 @@ document.querySelectorAll('.feat .vis').forEach((v,i)=>{const m=document.createE
 const ros=c=>`<svg class="ros" viewBox="0 0 120 140" aria-hidden="true"><path d="M40 70 L26 136 L46 122 L56 138 L62 74 Z" fill="${c}" stroke="#2e1426" stroke-width="3"/><path d="M80 70 L94 136 L74 122 L64 138 L58 74 Z" fill="${c}" stroke="#2e1426" stroke-width="3"/><g transform="translate(60 52)">${Array.from({length:12},(_,i)=>`<ellipse rx="10" ry="22" transform="rotate(${i*30}) translate(0 -22)" fill="${c}" stroke="#2e1426" stroke-width="2.5"/>`).join('')}<circle r="24" fill="#fff7ea" stroke="#2e1426" stroke-width="3"/><circle r="16" fill="none" stroke="#2e1426" stroke-width="1.5" stroke-dasharray="3 3"/></g></svg>`;
 $('ribbons').innerHTML=[["Hackathon","Honorable mention","which hackathon, what she built","var(--tomato)"],["IRIS","Selected for the IRIS competition","year, project, what it meant","var(--cobalt)"],["Dance","Diploma in dance","the school, the style, the years it took","var(--lilac)"]].map(r=>`<article class="rib"><span class="pin"></span>${ros(r[3])}<h3>${r[0]}</h3><p>${r[1]}</p><span class="proof">${r[2]}</span></article>`).join('');
 
-$('badges').innerHTML=[["var(--tomato)"],["var(--lemon)"],["var(--mint)"]].map((c,i)=>`<article class="bdg" style="--c:${c[0]}"><span class="hole"></span><div class="top">Attendee</div><span class="who">AKARSHI JAIN</span><h3><span class="proof" style="padding:0">conference name, year</span></h3><span class="proof">best talk, best conversation, what she took home</span></article>`).join('');
+$('badges').innerHTML=[["var(--tomato)","Grace Hopper Celebration","GHC"],["var(--lemon)","An Apple session","Apple"]].map(c=>`<article class="bdg" style="--c:${c[0]}"><span class="hole"></span><div class="top" style="color:${c[0]==='var(--tomato)'?'var(--paper)':'var(--ink)'}">${c[2]}</div><span class="who">AKARSHI JAIN</span><h3>${c[1]}</h3><span class="proof">the year, plus a highlight: best talk, best conversation, what she took home</span></article>`).join('');
 
 $('menu').innerHTML=[["Midnight craving","her go-to late-night snack"],["Comfort food","the dish that tastes like home"],["Sweet tooth","dessert she never says no to"],["Coffee or chai","and exactly how she takes it"],["Would travel for","the one meal worth a flight"],["Signature dish","what she cooks to impress"]].map(m=>`<li><b>${m[0]}</b><i></i><span class="proof">${m[1]}</span></li>`).join('');
 $('rapid').innerHTML=[["Sunrise","sunset"],["Mountains","beach"],["Salsa","Bollywood"],["Books","podcasts"],["Tabs","spaces"]].map(q=>`<li>${q[0]} <em>or</em> ${q[1]}? <span class="proof">her pick</span></li>`).join('');
@@ -902,7 +902,7 @@ $('thoughts').innerHTML=[["Who is this for?","The first question, every time. Fe
 /* ---------- live build: hide anything still waiting on Akarshi ---------- */
 if(document.documentElement.classList.contains('live')){
  const rm=el=>el&&el.remove();
- ['wom','oped','road','dish','overheard'].forEach(id=>{rm(document.getElementById(id));document.querySelectorAll(`a[href="#${id}"]`).forEach(rm)});
+ ['wom','oped','dish','overheard'].forEach(id=>{rm(document.getElementById(id));document.querySelectorAll(`a[href="#${id}"]`).forEach(rm)});
  document.querySelectorAll('.qa .proof').forEach(p=>rm(p.closest('.qa>div')));
  document.querySelectorAll('.qa').forEach(q=>{if(!q.children.length)rm(q)});
  document.querySelectorAll('.pull .proof').forEach(p=>rm(p.closest('.pull')));
