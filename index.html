@@ -360,7 +360,7 @@ body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Cs
 .washi.dot{background:radial-gradient(circle,color-mix(in srgb,var(--wc) 40%,#fff) 2.4px,transparent 3px) 0 0/10px 10px,var(--wc)}
 .toc a,.arch div,.bub,.vis{position:relative}
 .doo{position:absolute;z-index:1;pointer-events:none;width:var(--s,64px);opacity:.9}
-@media(max-width:1180px){.doo{display:none}}
+@media(max-width:760px){.doo{width:calc(var(--s,64px)*.7)}}
 .doo svg{display:block;width:100%;height:auto}
 .bob{animation:bob 3.4s ease-in-out infinite}
 .tw{animation:tw 2.2s ease-in-out infinite}
@@ -866,10 +866,10 @@ const pal=["var(--pink)","var(--lemon)","var(--mint)","var(--lilac)","var(--sky)
 const kinds=Object.keys(D),anims=["bob","tw","bob","rot","bob","tw"];
 let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
 document.querySelectorAll('.band').forEach((b,bi)=>{
- const n=(bi%2===1)?1:0;
+ const n=bi===0?0:3;
  for(let k=0;k<n;k++){const kind=kinds[(bi*3+k)%kinds.length],c=pal[(bi+k*2)%pal.length];
   const el=document.createElement('span');el.className='doo edge-hide';el.setAttribute('aria-hidden','true');
-  const left=k%2===0;el.style.cssText=`--s:${40+Math.round(rnd()*14)}px;top:22px;${(bi%4===1)?'left':'right'}:10px`;
+  const left=k%2===0;const spot=[`top:12px;right:${2+Math.round(rnd()*4)}%`,`bottom:10px;left:${2+Math.round(rnd()*6)}%`,`bottom:12px;right:${10+Math.round(rnd()*10)}%`][k];el.style.cssText=`--s:${52+Math.round(rnd()*20)}px;${spot}`;
   el.innerHTML=`<div class="${anims[(bi+k)%anims.length]}" style="animation-delay:-${(rnd()*3).toFixed(1)}s">${D[kind](c)}</div>`;b.appendChild(el)}
 });
 const tape=(el,i)=>{const t=document.createElement('span');t.className='washi'+(i%3===1?' dot':'');t.setAttribute('aria-hidden','true');
