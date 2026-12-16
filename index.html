@@ -64,9 +64,9 @@ nav a:hover{color:var(--hot)}
 .barcode small{display:block;font:600 11px var(--sans);text-align:center}
 
 /* ticker */
-.ticker{background:var(--ink);color:var(--lemon);overflow:hidden;border-block:2px solid var(--ink);white-space:nowrap}
+.ticker{background:var(--lemon);color:var(--ink);overflow:hidden;border-block:3px solid var(--ink);white-space:nowrap}
 .ticker div{display:inline-flex;gap:28px;padding:14px 0;font:clamp(22px,2.6vw,34px)/1 var(--disp);text-transform:uppercase;animation:tick 28s linear infinite}
-.ticker em{font:italic 1em var(--serif);color:var(--pink);text-transform:none}
+.ticker em{font:italic 1em var(--serif);color:var(--tomato);text-transform:none}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* contents */
@@ -422,9 +422,9 @@ body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Cs
 .tracker .k{font:22px Caveat,cursive;color:var(--lemon)}
 .tgrid{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin:12px 0 8px}
 .tgrid i{aspect-ratio:1;border-radius:3px;background:#4e2a42;position:relative}
-.tgrid i.on{background:var(--mint);animation:tick .4s both;animation-delay:calc(var(--d)*45ms)}
+.tgrid i.on{background:var(--mint);animation:tpop .4s both;animation-delay:calc(var(--d)*45ms)}
 .tgrid i.miss{background:#4e2a42;outline:1px dashed var(--tomato)}
-@keyframes tick{from{scale:.2;opacity:0}to{scale:1;opacity:1}}
+@keyframes tpop{from{scale:.2;opacity:0}to{scale:1;opacity:1}}
 .tracker small{font:italic 16px "Instrument Serif",serif;color:#f6ddb8}
 .gr-story{position:relative;background:#fff9ef;color:var(--ink);padding:30px 26px 26px;rotate:1.5deg;box-shadow:4px 6px 0 rgb(0 0 0 / .35);background-image:repeating-linear-gradient(transparent 0 27px,#ecd2c4 27px 28px)}
 .gr-story h4{font:400 30px/1 Shrikhand,cursive;margin:0 0 10px;color:var(--tomato)}
