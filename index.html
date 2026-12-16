@@ -568,6 +568,29 @@ body.book #top section.pgw{background:var(--paper)}
 .baylist div{background:var(--paper);padding:16px 18px;border-top:6px solid var(--tomato)}
 .baylist h3{font:400 22px/1.05 var(--disp);text-transform:uppercase;margin:0 0 6px}
 @media(max-width:800px){.postcard{grid-template-columns:1fr}.postcard .msg{border-left:0;border-top:2px dashed var(--mut)}.baylist{grid-template-columns:1fr}}
+/* feature stand-first */
+.feat .dek{font:italic 400 clamp(19px,1.7vw,23px)/1.35 var(--serif);max-width:34ch;margin:0 0 18px}
+/* under the hood */
+.stack{background:var(--mint)}
+.hood{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(22px,3.4vw,46px);align-items:start;margin-top:22px}
+.nlabel{background:#fff;border:3px solid var(--ink);padding:14px 16px 12px;font:500 15px/1.3 var(--sans);color:var(--ink);rotate:-1.5deg;box-shadow:6px 6px 0 var(--tomato)}
+.nlabel h3{font:400 44px/.9 var(--disp);text-transform:uppercase;margin:0;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.nlabel .sv{border-bottom:10px solid var(--ink);padding:6px 0;font-size:14px}
+.nlabel .dv{text-align:right;font:800 11px var(--sans);border-bottom:4px solid var(--ink);padding:4px 0}
+.nlabel ul{list-style:none;margin:0;padding:0}
+.nlabel li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--ink);padding:6px 0}
+.nlabel li b{font-weight:800}.nlabel li span{color:var(--mut);font-weight:600;font-size:13px;flex:1}.nlabel li em{font-style:normal;font-weight:800;white-space:nowrap}
+.nlabel li.sub{padding-left:16px}
+.nlabel .ctn{border-top:10px solid var(--ink);margin:-1px 0 0;padding-top:8px;font-size:13px}
+.term{background:var(--ink);color:#f6ddb8;border-radius:14px;box-shadow:6px 6px 0 var(--cobalt);overflow:hidden;rotate:1deg;font:500 13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.term .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#4a2440}
+.term .bar i{width:12px;height:12px;border-radius:50%;background:var(--tomato)}.term .bar i:nth-child(2){background:var(--lemon)}.term .bar i:nth-child(3){background:var(--pink)}
+.term .bar span{margin-left:8px;font-size:12px;color:var(--lilac)}
+.term pre{margin:0;padding:16px 18px 18px;white-space:pre-wrap;font:inherit}
+.term .h{color:var(--lemon)}.term .m{color:var(--pink)}.term .c{color:var(--lilac)}.term .p{color:#9fe0b4}
+.term .cur{display:inline-block;width:9px;height:1.1em;background:var(--lemon);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:860px){.hood{grid-template-columns:1fr}.term{font-size:12px}}
 /* first-person scribbles */
 .fp{display:block;height:auto;width:fit-content;max-width:min(360px,88%);margin:18px 0 26px auto;padding:16px 20px 12px;background:#fffaf2;color:var(--ink);font:600 25px/1.2 var(--hand);rotate:-2deg;position:relative;box-shadow:3px 5px 0 rgb(0 0 0 / .22);clip-path:polygon(0 4%,6% 0,20% 3%,38% 0,55% 3%,72% 0,90% 2%,100% 0,98% 30%,100% 62%,97% 100%,78% 97%,60% 100%,40% 97%,22% 100%,4% 97%,0 70%,2% 36%)}
 .fp::before{content:"";position:absolute;inset:auto 12px 10px 12px;height:2px;background:repeating-linear-gradient(90deg,var(--tomato) 0 6px,transparent 6px 10px);opacity:.35}
@@ -602,11 +625,11 @@ body.book #top section.pgw{background:var(--paper)}
    <span class="proof">your cut-out photo here</span>
   </div>
   <ul class="lines l">
+   <li><b>Under the hood</b><span>Go, four clouds and a very tidy commit log</span></li>
    <li><b>Reading the brain</b><span>Her qEEG story, in living colour</span></li>
    <li><b>Cloud cover</b><span>Keeping people safe, rain or shine</span></li>
   </ul>
   <ul class="lines r">
-   <li><b>Time well saved</b><span>Tools that give people their hours back</span></li>
    <li><b>Open door</b><span>Mentoring hours, now in session</span></li>
    <li><b>Where she moves</b><span>Dance socials where everyone gets on the floor</span></li>
   </ul>
@@ -619,7 +642,7 @@ body.book #top section.pgw{background:var(--paper)}
 
 <section class="pitch" aria-label="In one line">
  <div class="wrap">
-  <p><b>The engineer who ships what she cares about.</b> Cloud security by day, dance socials by night, mentor around the clock.</p>
+  <p><b>The engineer who ships what she cares about.</b> Writes Go by day, throws dance socials by night, and mentors around the clock. Software is how she says "I care."</p>
   <div class="cta"><a class="b1" href="#profile">Why people love working with her</a><a class="b2" href="#write">Her mentoring door is open</a><a class="b3" href="#letter">Read the editor's verdict</a></div>
  </div>
 </section>
@@ -630,9 +653,9 @@ body.book #top section.pgw{background:var(--paper)}
  <div class="wrap">
   <div class="ch"><h2>The 10-second <i>version</i></h2><p>For the reader with one espresso and zero patience.</p></div>
   <dl class="facts">
-   <div><dt>Day job</dt><dd>Software engineer in cloud security</dd></div>
+   <div><dt>Day job</dt><dd>Software engineer, building cloud security in Go</dd></div>
    <div><dt>Based in</dt><dd>San Francisco Bay Area</dd></div>
-   <div><dt>Superpower</dt><dd>Turning care into things people actually use</dd></div>
+   <div><dt>Superpower</dt><dd>Turning care into code people actually use</dd></div>
    <div><dt>Schooled at</dt><dd>M.S. CS, University at Buffalo. B.Tech. CS, VIT</dd></div>
    <div><dt>Off duty</dt><dd>Dance socials, fitness, and a good playlist</dd></div>
    <div><dt>Earlier stops</dt><dd>Internships at Nix Inc., Good Creator Co., Gupshup and the Healing Touch NGO</dd></div>
@@ -661,7 +684,7 @@ body.book #top section.pgw{background:var(--paper)}
 
 <section class="band contents" id="contents" data-c="var(--cobalt)">
  <div class="wrap">
-  <div class="ch"><h2 class="ransom" data-ransom="In this issue">In this issue</h2><p>Heart first: what keeps her going, why people love working with her, how she works and what she stands for. Then the features, the paper trail and a peek at life off the clock.</p></div>
+  <div class="ch"><h2 class="ransom" data-ransom="In this issue">In this issue</h2><p>Heart first: what keeps her going, why people love working with her, how she works and what's under the hood. Then nine features where care turns into code, the paper trail and a peek at life off the clock.</p></div>
   <div class="toc" id="toc"></div>
   <div class="stamp" style="right:max(16px,4vw);bottom:-50px" aria-hidden="true">Fresh off<b>the press</b>Vol. 1</div>
   <p class="proofnote"><span class="proof">Proof copy: handwritten red notes mark spaces still waiting for Akarshi's words and photos</span></p>
@@ -697,6 +720,27 @@ body.book #top section.pgw{background:var(--paper)}
      <li><b>Teach someone.</b> Each one, teach one. The recipe isn't finished until it's shared.</li></ol></div>
    </div>
    <p class="rnote"><span class="proof">her secret ingredient, in her words</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="band stack" id="stack" data-c="var(--cobalt)">
+ <div class="wrap">
+  <div class="ch"><h2 class="ransom" data-ransom="Under the hood">Under the hood</h2><p>The heart gets the cover, but the code does the heavy lifting. Here's what she's made of, label and all, plus the commit history that got her here.</p></div>
+  <div class="hood">
+   <div class="nlabel"><h3>Engineering facts</h3><div class="sv"><b>Serving size</b> one very curious engineer<br><b>Servings per team</b> as many as it needs</div><div class="dv">% Daily value*</div>
+    <ul><li><b>Go</b><em>100%</em></li><li><b>Cloud</b><span>AWS · Azure · GCP · OCI</span><em>4 clouds</em></li><li><b>Security</b><span>zero trust, firewalls</span><em>high</em></li><li><b>Distributed systems</b><em>daily</em></li><li class="sub"><span>Graceful degradation</span><em>built in</em></li><li><b>AI helpers and automation</b><em>rising</em></li><li><b>Data pipelines</b><span>millions of rows a day</span><em>plenty</em></li><li><b>Serverless and Redis</b><em>fast</em></li><li><b>Data viz</b><span>brain waves included</span><em>colourful</em></li><li><b>Design docs</b><span>before the code, always</span><em>200%</em></li></ul>
+    <p class="ctn"><b>Contains:</b> curiosity, coffee and strong opinions about naming. <b>May contain</b> traces of dance.<br>*Percent daily values are based on a 2,000-line diff.</p></div>
+   <div class="term"><div class="bar"><i></i><i></i><i></i><span>~/akarshi $ git log --oneline</span></div><pre><span class="h">e7a2f01</span> <span class="m">(HEAD -> main)</span> feat: software engineer, cloud security in Go
+<span class="h">c41d9b3</span> feat: M.S. Computer Science, University at Buffalo
+<span class="h">9b0e5aa</span> perf: Redis caching at Gupshup, database load <span class="p">-40%</span>
+<span class="h">77f3c12</span> feat: data pipelines at Good Creator Co., <span class="p">5M+</span> profiles a day
+<span class="h">5d2c8e9</span> perf: serverless on AWS at Nix Inc., cloud costs <span class="p">-25%</span>
+<span class="h">3a91f40</span> feat: B.Tech Computer Science, VIT
+<span class="h">1f00d1e</span> docs: start x_plained, so the next person learns faster
+<span class="h">0000001</span> init: one very curious kid from India
+<span class="c"># still shipping</span>
+<span class="m">~/akarshi $</span> <span class="cur"></span></pre></div>
   </div>
  </div>
 </section>
@@ -773,7 +817,7 @@ body.book #top section.pgw{background:var(--paper)}
   <div>
    <p class="lede">Most profiles ask a subject to pick a lane. We tried. Akarshi kept answering &ldquo;all of the above,&rdquo; and after a few pages so will you.</p>
    <div class="body">
-    <p>Here is what I walked into. One minute she is deep in cloud security, keeping people safe from threats they will never see. The next she is turning brain waves into pictures a person can actually read. Then she is hosting a dance social, and somewhere in between she is writing a blog so the next person learns faster than she did.</p>
+    <p>Here is what I walked into. One minute she is deep in Go and cloud security, keeping people safe from threats they will never see. The next she is turning brain waves into pictures a person can actually read. Then she is hosting a dance social, and somewhere in between she is writing a blog so the next person learns faster than she did. The common denominator? She is an engineer to her core. Give her a problem and she'll give it a design doc, a pull request and a name.</p>
     <p>My job as editor was to find the thread. It turned out to be a simple one: everything here starts with someone she cares about. A patient. A small-business owner. A newcomer on their first day. A room full of people who are sure they can't dance.</p>
     <p>So we built the issue around that. Each feature opens with what she cares about, then gets down to business: the problem, the fix, and the difference it made. Along the way you'll find a hall of fame, a paper trail and a peek at life off the clock. And yes, grit gets the opening pages. She insisted, and she was right.</p>
    </div>
@@ -883,7 +927,7 @@ body.book #top section.pgw{background:var(--paper)}
 </section>
 
 </main>
-<footer><div class="wrap"><span>© 2026 Akarshi Jain · The Do-It-All Issue, Vol. 1 · Edited by Claude</span><span class="eggs">Psst: five easter eggs are hidden in this issue.</span><span>akarshijain.com</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Akarshi Jain · The Do-It-All Issue, Vol. 1 · Edited by Claude · Hand-coded in one HTML file, no frameworks harmed</span><span class="eggs">Psst: five easter eggs are hidden in this issue.</span><span>akarshijain.com</span></div></footer>
 
 <script>
 {
@@ -891,15 +935,15 @@ const $=id=>document.getElementById(id);
 const P='<span class="proof">';
 
 const F=[
- {id:"f1",w:"health",hl:"Reading the brain",sub:"one wave at a time",n:"The project",via:"qEEG visualization",extra:'<div class="clip"><span class="kick">Also in this story</span><b>Her research paper on mental health and stress</b><span class="proof">title, venue and finding</span></div>',bg:"var(--sky)",a2:"var(--pink)",ill:'<svg viewBox="0 0 200 200"><path d="M10 100 H50 L62 50 L80 160 L96 70 L110 120 L122 100 H190" fill="none" stroke="#2e1426" stroke-width="5" stroke-linejoin="round"/><path d="M10 140 C40 125 60 160 90 145 S140 120 190 140" fill="none" stroke="#5e2a4f" stroke-width="4"/></svg>'},
- {id:"f2",w:"people's security",hl:"Cloud cover",sub:"keeping people safe, rain or shine",n:"The role",via:"CloudSecure",bg:"var(--ink)",fg:"var(--paper)",dark:1,a2:"var(--cobalt)",ill:'<svg viewBox="0 0 200 200"><path d="M100 20 L165 45 V100 C165 140 135 165 100 180 C65 165 35 140 35 100 V45 Z" fill="#f4a988" stroke="#2e1426" stroke-width="5"/><path d="M72 100 L92 120 L132 78" fill="none" stroke="#2e1426" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
- {id:"f3",w:"people's time and effort",hl:"Time well saved",sub:"tools that give people their hours back",n:"The project",via:"Snoopy",bg:"var(--lemon)",a2:"var(--tomato)",ill:'<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="#fff7ea" stroke="#2e1426" stroke-width="5"/><path d="M100 100 V48 M100 100 L136 120" stroke="#2e1426" stroke-width="7" stroke-linecap="round"/><path d="M100 22 A78 78 0 0 1 172 72" fill="none" stroke="#5e2a4f" stroke-width="10"/><circle cx="100" cy="100" r="8" fill="#c2385f"/></svg>'},
- {id:"f4",w:"small businesses",hl:"Small business,",sub:"big deal",n:"The role",via:"Good Glamm Group",bg:"var(--pink)",a2:"var(--lemon)",ill:'<svg viewBox="0 0 200 200"><rect x="40" y="80" width="120" height="95" fill="#fff7ea" stroke="#2e1426" stroke-width="5"/><path d="M30 80 L45 40 H155 L170 80 Z" fill="#c2385f" stroke="#2e1426" stroke-width="5"/><rect x="85" y="120" width="30" height="55" fill="#5e2a4f" stroke="#2e1426" stroke-width="4"/><rect x="52" y="100" width="24" height="22" fill="#fbe5d6" stroke="#2e1426" stroke-width="3"/><rect x="124" y="100" width="24" height="22" fill="#fbe5d6" stroke="#2e1426" stroke-width="3"/></svg>'},
- {id:"f5",w:"job opportunities",hl:"Opportunity knocks",sub:"and she holds the door open",n:"What she does about it",via:"",bg:"var(--mint)",a2:"var(--lilac)",ill:'<svg viewBox="0 0 200 200"><rect x="40" y="65" width="120" height="95" rx="12" fill="#f4a988" stroke="#2e1426" stroke-width="5"/><path d="M78 65 V45 H122 V65" fill="none" stroke="#2e1426" stroke-width="5"/><path d="M40 105 H160" stroke="#2e1426" stroke-width="4"/><rect x="88" y="95" width="24" height="20" rx="4" fill="#c2385f" stroke="#2e1426" stroke-width="3"/></svg>'},
- {id:"f6",w:"learning",hl:"Always in beta",sub:"forever learning, never finished",n:"The project",via:"A learning platform for newcomers",bg:"var(--lilac)",a2:"var(--sky)",ill:'<svg viewBox="0 0 200 200"><path d="M100 55 C80 40 45 40 25 48 V160 C45 152 80 152 100 168 C120 152 155 152 175 160 V48 C155 40 120 40 100 55 Z" fill="#fff7ea" stroke="#2e1426" stroke-width="5"/><path d="M100 55 V168" stroke="#2e1426" stroke-width="4"/><path d="M42 75 H82 M42 95 H80 M42 115 H84 M118 75 H158 M118 95 H150" stroke="#5e2a4f" stroke-width="5"/></svg>'},
- {id:"f7",w:"education",hl:"Each one,",sub:"teach one",n:"Why she started",via:'<a href="https://medium.com/@akarshijain" target="_blank" rel="noopener" style="text-decoration:underline">x_plained</a>, her blog on Medium',q:["What education means to her","Why she started x_plained"],pull:"Each one, teach one.",extra:'<div class="grads"><figure class="polaroid" style="--c:var(--sky);margin:0"><span class="tape"></span><div class="ph"><span class="proof" style="color:var(--ink)">graduation photo</span></div><figcaption class="cap">M.S., University at Buffalo</figcaption></figure><figure class="polaroid" style="--c:var(--pink);margin:0"><span class="tape"></span><div class="ph"><span class="proof" style="color:var(--ink)">graduation photo</span></div><figcaption class="cap">B.Tech., VIT</figcaption></figure></div>',bg:"var(--paper)",a2:"var(--mint)",ill:'<svg viewBox="0 0 200 200"><path d="M100 40 L185 78 L100 116 L15 78 Z" fill="#2e1426"/><path d="M55 96 V138 C75 158 125 158 145 138 V96 L100 116 Z" fill="#f4a988" stroke="#2e1426" stroke-width="5"/><path d="M178 82 V140" stroke="#5e2a4f" stroke-width="5"/><circle cx="178" cy="146" r="9" fill="#5e2a4f"/></svg>'},
- {id:"f8",w:"community",hl:"Where she moves",sub:"dance socials that move people",n:"The socials",via:"Where She Moves",extra:'<div class="clip"><span class="kick">Credentials</span><b>She holds a diploma in dance</b><span class="proof">the school and style</span></div>',bg:"var(--lilac)",a2:"var(--lemon)",ill:'<svg viewBox="0 0 200 200"><circle cx="100" cy="38" r="16" fill="#2e1426"/><path d="M100 56 C96 80 92 96 100 112 L78 160 M100 112 L128 156 M98 72 L60 50 M98 72 L140 88 L162 66" fill="none" stroke="#2e1426" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 112 C96 104 108 104 118 112 L132 140 L70 140 Z" fill="#c2385f" stroke="#2e1426" stroke-width="4"/><g fill="#f6d0d6" stroke="#2e1426" stroke-width="3"><circle cx="40" cy="120" r="8"/><circle cx="168" cy="130" r="6"/></g><path d="M30 80 q8 -10 16 0 M156 40 q8 -10 16 0" stroke="#5e2a4f" stroke-width="4" fill="none"/></svg>'},
-{id:"f9",w:"giving back",hl:"First aid,",sub:"second nature",n:"Where she volunteered",via:"Healing Touch (NGO) and the Red Cross",q:["Why giving back matters to her","Her work with Healing Touch","Her time at the Red Cross","What it taught her"],bg:"var(--sky)",a2:"var(--tomato)",ill:'<svg viewBox="0 0 200 200"><path d="M100 172 C52 138 24 110 24 76 C24 50 44 32 66 32 C82 32 94 42 100 56 C106 42 118 32 134 32 C156 32 176 50 176 76 C176 110 148 138 100 172 Z" fill="#f6d0d6" stroke="#2e1426" stroke-width="6" stroke-linejoin="round"/><path d="M88 66 H112 V88 H134 V112 H112 V134 H88 V112 H66 V88 H88 Z" fill="#c2385f" stroke="#2e1426" stroke-width="5" stroke-linejoin="round"/><path d="M14 150 C40 150 56 164 72 182 M186 150 C160 150 144 164 128 182" fill="none" stroke="#5e2a4f" stroke-width="7" stroke-linecap="round"/></svg>'}
+ {id:"f1",dek:"She took squiggly brain-wave data and turned it into pictures a person can actually read. Signal processing meets data viz, with a soft spot for mental health.",w:"health",hl:"Reading the brain",sub:"one wave at a time",n:"The project",via:"qEEG visualization",extra:'<div class="clip"><span class="kick">Also in this story</span><b>Her research paper on mental health and stress</b><span class="proof">title, venue and finding</span></div>',bg:"var(--sky)",a2:"var(--pink)",ill:'<svg viewBox="0 0 200 200"><path d="M10 100 H50 L62 50 L80 160 L96 70 L110 120 L122 100 H190" fill="none" stroke="#2e1426" stroke-width="5" stroke-linejoin="round"/><path d="M10 140 C40 125 60 160 90 145 S140 120 190 140" fill="none" stroke="#5e2a4f" stroke-width="4"/></svg>'},
+ {id:"f2",dek:"Security that spans AWS, Azure, GCP and OCI, written in Go. Zero trust, full effort: the kind of protection people never have to think about.",w:"people's security",hl:"Cloud cover",sub:"keeping people safe, rain or shine",n:"The role",via:"CloudSecure",bg:"var(--ink)",fg:"var(--paper)",dark:1,a2:"var(--cobalt)",ill:'<svg viewBox="0 0 200 200"><path d="M100 20 L165 45 V100 C165 140 135 165 100 180 C65 165 35 140 35 100 V45 Z" fill="#f4a988" stroke="#2e1426" stroke-width="5"/><path d="M72 100 L92 120 L132 78" fill="none" stroke="#2e1426" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
+ {id:"f3",dek:"Snoopy does the snooping so people don't have to. A tool built to take busywork off plates and hand the hours back.",w:"people's time and effort",hl:"Time well saved",sub:"tools that give people their hours back",n:"The project",via:"Snoopy",bg:"var(--lemon)",a2:"var(--tomato)",ill:'<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="#fff7ea" stroke="#2e1426" stroke-width="5"/><path d="M100 100 V48 M100 100 L136 120" stroke="#2e1426" stroke-width="7" stroke-linecap="round"/><path d="M100 22 A78 78 0 0 1 172 72" fill="none" stroke="#5e2a4f" stroke-width="10"/><circle cx="100" cy="100" r="8" fill="#c2385f"/></svg>'},
+ {id:"f4",dek:"Before the clouds, there were creators. She built data pipelines that crunched 5M+ creator profiles a day. Big data, in service of the little guys.",w:"small businesses",hl:"Small business,",sub:"big deal",n:"The role",via:"Good Glamm Group",bg:"var(--pink)",a2:"var(--lemon)",ill:'<svg viewBox="0 0 200 200"><rect x="40" y="80" width="120" height="95" fill="#fff7ea" stroke="#2e1426" stroke-width="5"/><path d="M30 80 L45 40 H155 L170 80 Z" fill="#c2385f" stroke="#2e1426" stroke-width="5"/><rect x="85" y="120" width="30" height="55" fill="#5e2a4f" stroke="#2e1426" stroke-width="4"/><rect x="52" y="100" width="24" height="22" fill="#fbe5d6" stroke="#2e1426" stroke-width="3"/><rect x="124" y="100" width="24" height="22" fill="#fbe5d6" stroke="#2e1426" stroke-width="3"/></svg>'},
+ {id:"f5",dek:"Referrals, mock interviews and a well-timed nudge. She remembers who held the door for her, so she props it open for whoever's next.",w:"job opportunities",hl:"Opportunity knocks",sub:"and she holds the door open",n:"What she does about it",via:"",bg:"var(--mint)",a2:"var(--lilac)",ill:'<svg viewBox="0 0 200 200"><rect x="40" y="65" width="120" height="95" rx="12" fill="#f4a988" stroke="#2e1426" stroke-width="5"/><path d="M78 65 V45 H122 V65" fill="none" stroke="#2e1426" stroke-width="5"/><path d="M40 105 H160" stroke="#2e1426" stroke-width="4"/><rect x="88" y="95" width="24" height="20" rx="4" fill="#c2385f" stroke="#2e1426" stroke-width="3"/></svg>'},
+ {id:"f6",dek:"A platform that turns a newcomer's chaotic first week into a guided one. Fewer “where's that doc?” moments, more first commits.",w:"learning",hl:"Always in beta",sub:"forever learning, never finished",n:"The project",via:"A learning platform for newcomers",bg:"var(--lilac)",a2:"var(--sky)",ill:'<svg viewBox="0 0 200 200"><path d="M100 55 C80 40 45 40 25 48 V160 C45 152 80 152 100 168 C120 152 155 152 175 160 V48 C155 40 120 40 100 55 Z" fill="#fff7ea" stroke="#2e1426" stroke-width="5"/><path d="M100 55 V168" stroke="#2e1426" stroke-width="4"/><path d="M42 75 H82 M42 95 H80 M42 115 H84 M118 75 H158 M118 95 H150" stroke="#5e2a4f" stroke-width="5"/></svg>'},
+ {id:"f7",dek:"Two computer science degrees, a blog called x_plained, and one rule: if she learned it, you should get to learn it too.",w:"education",hl:"Each one,",sub:"teach one",n:"Why she started",via:'<a href="https://medium.com/@akarshijain" target="_blank" rel="noopener" style="text-decoration:underline">x_plained</a>, her blog on Medium',q:["What education means to her","Why she started x_plained"],pull:"Each one, teach one.",extra:'<div class="grads"><figure class="polaroid" style="--c:var(--sky);margin:0"><span class="tape"></span><div class="ph"><span class="proof" style="color:var(--ink)">graduation photo</span></div><figcaption class="cap">M.S., University at Buffalo</figcaption></figure><figure class="polaroid" style="--c:var(--pink);margin:0"><span class="tape"></span><div class="ph"><span class="proof" style="color:var(--ink)">graduation photo</span></div><figcaption class="cap">B.Tech., VIT</figcaption></figure></div>',bg:"var(--paper)",a2:"var(--mint)",ill:'<svg viewBox="0 0 200 200"><path d="M100 40 L185 78 L100 116 L15 78 Z" fill="#2e1426"/><path d="M55 96 V138 C75 158 125 158 145 138 V96 L100 116 Z" fill="#f4a988" stroke="#2e1426" stroke-width="5"/><path d="M178 82 V140" stroke="#5e2a4f" stroke-width="5"/><circle cx="178" cy="146" r="9" fill="#5e2a4f"/></svg>'},
+ {id:"f8",dek:"Dance socials where nobody needs experience and everyone ends up on the floor. Community, debugged.",w:"community",hl:"Where she moves",sub:"dance socials that move people",n:"The socials",via:"Where She Moves",extra:'<div class="clip"><span class="kick">Credentials</span><b>She holds a diploma in dance</b><span class="proof">the school and style</span></div>',bg:"var(--lilac)",a2:"var(--lemon)",ill:'<svg viewBox="0 0 200 200"><circle cx="100" cy="38" r="16" fill="#2e1426"/><path d="M100 56 C96 80 92 96 100 112 L78 160 M100 112 L128 156 M98 72 L60 50 M98 72 L140 88 L162 66" fill="none" stroke="#2e1426" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 112 C96 104 108 104 118 112 L132 140 L70 140 Z" fill="#c2385f" stroke="#2e1426" stroke-width="4"/><g fill="#f6d0d6" stroke="#2e1426" stroke-width="3"><circle cx="40" cy="120" r="8"/><circle cx="168" cy="130" r="6"/></g><path d="M30 80 q8 -10 16 0 M156 40 q8 -10 16 0" stroke="#5e2a4f" stroke-width="4" fill="none"/></svg>'},
+{id:"f9",dek:"Healing Touch and the Red Cross taught her that the best fixes aren't always written in code. Caring, but make it hands-on.",w:"giving back",hl:"First aid,",sub:"second nature",n:"Where she volunteered",via:"Healing Touch (NGO) and the Red Cross",q:["Why giving back matters to her","Her work with Healing Touch","Her time at the Red Cross","What it taught her"],bg:"var(--sky)",a2:"var(--tomato)",ill:'<svg viewBox="0 0 200 200"><path d="M100 172 C52 138 24 110 24 76 C24 50 44 32 66 32 C82 32 94 42 100 56 C106 42 118 32 134 32 C156 32 176 50 176 76 C176 110 148 138 100 172 Z" fill="#f6d0d6" stroke="#2e1426" stroke-width="6" stroke-linejoin="round"/><path d="M88 66 H112 V88 H134 V112 H112 V134 H88 V112 H66 V88 H88 Z" fill="#c2385f" stroke="#2e1426" stroke-width="5" stroke-linejoin="round"/><path d="M14 150 C40 150 56 164 72 182 M186 150 C160 150 144 164 128 182" fill="none" stroke="#5e2a4f" stroke-width="7" stroke-linecap="round"/></svg>'}
 ];
 const Q=["Why it matters","The problem","The fix","The difference"];
 $('features').outerHTML=F.map((f,i)=>`<section class="band feat${i%2?' flip':''}${f.dark?' dark':''}" id="${f.id}" data-c="${i%2?'var(--tomato)':'var(--cobalt)'}" style="--bg:${f.bg};--acc2:${f.a2};${f.fg?'--fg:'+f.fg:''}">
@@ -909,6 +953,7 @@ $('features').outerHTML=F.map((f,i)=>`<section class="band feat${i%2?' flip':''}
    <span class="kick"${f.dark?' style="background:var(--paper);color:var(--ink)"':''}>Feature ${i+1} of ${F.length}</span>
    <p class="care" style="margin-top:18px">She cares about <b>${f.w}</b></p>
    <h2>${f.hl}<i>${f.sub}</i></h2>
+   ${f.dek?`<p class="dek">${f.dek}</p>`:''}
    <span class="via">${f.n}${f.via?`<b>${f.via}</b>`:'<span class="proof" style="font-size:20px">to be named</span>'}</span>
    <div class="qa">${(f.q||Q).map(q=>`<div><span>${q}</span>${P}Akarshi's words go here</span></div>`).join('')}</div>
    ${f.extra||''}<p class="pull">${f.pull||P+'the pull quote: one line a reader leaves with</span>'}</p>
@@ -916,11 +961,11 @@ $('features').outerHTML=F.map((f,i)=>`<section class="band feat${i%2?' flip':''}
  </div>
 </section>`).join('');
 
-const topics=["Health","Security","Time","Small business","Jobs","Learning","Education","Where She Moves","Giving back","Fitness","Dance"];
+const topics=["Go","Cloud security","Health tech","Data viz","AI helpers","Small business","Learning","Mentoring","Where She Moves","Giving back","Fitness","Dance"];
 const tk=topics.map(t=>`<span>${t}</span><em>and</em>`).join('');
 $('tick').innerHTML=tk+tk;
 
-const toc=[["","#grind","The daily grind","Discipline, persistence, hard work","var(--ink)"],["","#profile","Why people love working with her","Ask around","var(--lemon)"],["","#works","How she works","A recipe for a project, well done","var(--pink)"],["","#manual","The user manual","Getting the best out of Akarshi","var(--sky)"],["","#wom","Word of mouth","Colleagues speak","var(--lilac)"],["","#overheard","Overheard at work","What she does, and how","var(--tomato)"],["","#fame","Hall of fame","Awards and honours","var(--mint)"],["","#matters","What matters","Her short list","var(--lemon)"],["","#thinks","How she thinks","Inside the thought bubbles","var(--lilac)"],["","#letter","A word from the editor","Why this issue, and the verdict","var(--sky)"],
+const toc=[["","#grind","The daily grind","Discipline, persistence, hard work","var(--ink)"],["","#profile","Why people love working with her","Ask around","var(--lemon)"],["","#works","How she works","A recipe for a project, well done","var(--pink)"],["","#stack","Under the hood","The stack and the commit log","var(--mint)"],["","#manual","The user manual","Getting the best out of Akarshi","var(--sky)"],["","#wom","Word of mouth","Colleagues speak","var(--lilac)"],["","#overheard","Overheard at work","What she does, and how","var(--tomato)"],["","#fame","Hall of fame","Awards and honours","var(--mint)"],["","#matters","What matters","Her short list","var(--lemon)"],["","#thinks","How she thinks","Inside the thought bubbles","var(--lilac)"],["","#letter","A word from the editor","Why this issue, and the verdict","var(--sky)"],
  ...F.map(f=>["","#"+f.id,f.hl+" "+f.sub,"She cares about "+f.w,f.bg]),
  ["","#oped","Hot takes","Strong opinions, served warm","var(--pink)"],["","#archive","Paper trail","Articles, papers, projects","var(--sky)"],["","#road","Conference call","Conferences and takeaways","var(--pink)"],["","#clock","Off the clock","Fitness, dance, giving back","var(--mint)"],["","#stamps","Passport stamps","India to the Bay Area, and back","var(--pink)"],["","#bay","Postcard from the Bay","A love letter to Silicon Valley","var(--lilac)"],["","#shelf","The bookshelf","Six books that stuck","var(--sky)"],["","#bloopers","Bloopers and lessons","Where it went wrong, and what she learned","var(--ink)"],["","#dish","The dish","Cravings and quick-fire questions","var(--tomato)"]].map((t,i)=>{t[0]=String(i+1).padStart(2,"0");return t});
 $('toc').innerHTML=toc.map((t,i)=>`<a href="${t[1]}" class="${[0,9,10,23].includes(i)?'big':''}" style="--c:${t[4]};${['var(--ink)','var(--cobalt)','var(--tomato)'].includes(t[4])?'color:var(--paper)':''}"><b>${t[0]}</b><span>${t[2]}</span><small>${t[3]}</small></a>`).join('');
