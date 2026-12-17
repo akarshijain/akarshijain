@@ -50,7 +50,9 @@ header .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
 .logo{flex:none;font:30px/1 var(--disp);margin-right:auto;display:flex;align-items:baseline;gap:10px}
 .logo i{font:italic 18px var(--serif);text-transform:none;color:var(--hot);transition:color .5s}
 nav{display:flex;overflow-x:auto}
-nav a{flex:none;padding:10px;font-weight:600;font-size:15px}
+nav a{flex:none;padding:10px 8px;font-weight:600;font-size:15px}
+@media(max-width:1380px){nav a{font-size:14px;padding:10px 6px}}
+header .jbtn{margin-left:auto}
 nav a:hover{color:var(--hot)}
 
 /* cover */
@@ -281,7 +283,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .bdg:nth-child(2){animation-delay:-1.3s}.bdg:nth-child(3){animation-delay:-2.6s}
 @keyframes swing{50%{transform:rotate(2.5deg)}}
 @media(max-width:760px){.badges{grid-template-columns:minmax(0,1fr);gap:100px}}
-.dish{background:var(--lemon)}
+.dish{background:var(--pink)}
 .dishgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
 .menu{background:var(--paper);border:2px solid var(--ink);outline:2px solid var(--ink);outline-offset:-10px;padding:clamp(28px,4vw,48px);text-align:center;box-shadow:8px 8px 0 var(--ink);rotate:-1deg}
 .menu .mh{font:700 30px var(--hand);color:var(--tomato)}
@@ -381,9 +383,9 @@ body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Cs
 .rot{animation:spin 18s linear infinite}
 @keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
 @keyframes tw{50%{transform:scale(.7) rotate(20deg);opacity:.6}}
-@keyframes wig{0%,100%{rotate:0deg}25%{rotate:-2.5deg}75%{rotate:2.5deg}}
+@keyframes wob{0%,100%{rotate:0deg}25%{rotate:-2.5deg}75%{rotate:2.5deg}}
 @keyframes thump{0%{transform:scale(2.4) rotate(-30deg);opacity:0}60%{transform:scale(.92) rotate(-12deg);opacity:1}100%{transform:scale(1) rotate(-12deg)}}
-.toc a:hover,.links a:hover{animation:wig .5s ease-in-out}
+.toc a:hover,.links a:hover{animation:wob .5s ease-in-out}
 .polaroid:hover,.bub:hover{animation:wig .6s ease-in-out}
 /* ransom headings */
 .ransom{display:flex;flex-wrap:wrap;gap:4px 3px;align-items:center;line-height:1}
@@ -449,6 +451,40 @@ body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Cs
 @media(max-width:820px){.gr-trio,.gr-row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.tgrid i.on,.gr-mantra span{animation:none}}
 
+/* ---------- jump to any page ---------- */
+.jbtn{flex:none;border:2px solid var(--ink);background:var(--lemon);color:var(--ink);border-radius:999px;padding:6px 14px;font:700 14px var(--sans);cursor:pointer;box-shadow:2px 2px 0 var(--ink);display:inline-flex;align-items:center;gap:7px;transition:translate .15s}
+.jbtn:hover{translate:0 -2px}
+.jbtn svg{width:15px;height:15px}
+.bookbar .pg{cursor:pointer;border-radius:999px;padding:6px 4px}.bookbar .pg:hover{background:rgb(255 255 255 / .12)}
+.bookbar .jb{background:var(--lemon);display:inline-flex;align-items:center;gap:6px}
+.bookbar .jb svg{width:15px;height:15px}
+.jump{position:fixed;inset:0;z-index:60;display:none;align-items:flex-start;justify-content:center;padding:max(18px,4vh) 14px;background:rgb(46 20 38 / .55);backdrop-filter:blur(3px);overflow:auto}
+.jump.open{display:flex;animation:jfade .2s ease}
+@keyframes jfade{from{opacity:0}to{opacity:1}}
+.jump .jp{position:relative;width:min(1060px,100%);background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:clamp(20px,3vw,34px);rotate:-.4deg;animation:jin .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes jin{from{translate:0 24px;scale:.97}to{translate:0 0;scale:1}}
+.jump .jh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding-right:48px}
+.jump .jh b{font:400 clamp(34px,4.4vw,54px)/.95 Anton,sans-serif;text-transform:uppercase}
+.jump .jh i{font:italic 20px "Instrument Serif",serif;color:var(--tomato)}
+.jump .jx{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--pink);font:700 20px/1 var(--sans);cursor:pointer;color:var(--ink)}
+.jump .jx:hover{rotate:90deg;transition:rotate .2s}
+.jump .jc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.jump .jg{border:2px solid var(--ink);background:#fff;padding:12px 12px 8px;box-shadow:3px 3px 0 var(--ink)}
+.jump .jg:nth-child(2){rotate:.5deg}.jump .jg:nth-child(3){rotate:-.4deg}
+.jump .jg h3{display:inline-block;margin:-24px 0 8px;background:var(--tomato);color:#fff;font:400 18px Anton,sans-serif;text-transform:uppercase;padding:3px 10px;rotate:-2deg;box-shadow:2px 2px 0 var(--ink)}
+.jump .jg:nth-child(2) h3{background:var(--cobalt)}.jump .jg:nth-child(3) h3{background:var(--ink)}
+.jump a{display:flex;align-items:center;gap:10px;padding:5px 6px;border-bottom:1px dashed #ecd2c4;color:inherit;text-decoration:none;font:16px/1.2 "Instrument Serif",serif;border-radius:6px}
+.jump a:last-child{border-bottom:0}
+.jump a span{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:700 11px var(--sans);background:var(--mint)}
+.jump a:hover{background:var(--pink)}
+.jump a:hover span{background:var(--tomato);color:#fff;rotate:-8deg}
+.jump a.on{background:var(--lemon);font-weight:700}
+.jump a.on span{background:var(--ink);color:var(--paper)}
+.jump a.on::after{content:"you are here";margin-left:auto;font:700 13px var(--hand);color:var(--tomato);white-space:nowrap}
+@media(max-width:860px){.jump .jc{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.jump .jc{grid-template-columns:1fr;gap:24px}.jump .jg{rotate:none!important}.jump a{font-size:15px;padding:4px}.jump a span{width:24px;height:24px;font-size:10px}.jump .jh{margin-bottom:22px}}
+@media(max-width:760px){header .jbtn{display:none}}
+@media(prefers-reduced-motion:reduce){.jump.open,.jump .jp{animation:none}}
 /* ---------- book mode: real page flips ---------- */
 .menu-btn{display:none;flex:none;border:2px solid var(--ink);background:var(--lemon);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;cursor:pointer}
 @media(max-width:760px){
@@ -482,6 +518,7 @@ body.book .bookbar{display:flex}
 .toscroll{display:none}
 .flipbtn{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;border:2px solid var(--ink);background:var(--lemon);color:var(--ink);border-radius:999px;padding:10px 16px;font:700 14px var(--sans);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 body.book .flipbtn{display:none}
+@media(max-width:600px){.flipbtn{padding:6px 11px;font-size:12px;box-shadow:2px 2px 0 var(--ink);opacity:.9}}
 .dogear{position:fixed;right:0;bottom:0;width:70px;height:70px;z-index:39;display:none;cursor:pointer;border:0;padding:0;background:linear-gradient(135deg,transparent 50%,#f2dccd 50%,#fffaf2 70%,#d9b8a8);clip-path:polygon(100% 0,100% 100%,0 100%);transition:width .25s,height .25s;filter:drop-shadow(-3px -3px 4px rgb(0 0 0 / .25))}
 .dogear:hover{width:110px;height:110px}
 body.book .dogear{display:block}
@@ -543,7 +580,7 @@ body.book #top section.pgw{background:var(--paper)}
 .stampgrid .stp:nth-child(4n+1){rotate:-6deg}.stampgrid .stp:nth-child(4n+2){rotate:4deg;translate:0 12px}.stampgrid .stp:nth-child(4n+3){rotate:-2deg}.stampgrid .stp:nth-child(4n){rotate:7deg;translate:0 -8px}
 .stamps .proofnote{margin-top:34px}
 /* bookshelf */
-.shelf{background:var(--sky)}
+.shelf{background:var(--mint)}
 .books{display:flex;align-items:flex-end;gap:10px;padding:30px 0 0;border-bottom:14px solid var(--cobalt);flex-wrap:wrap}
 .bk{--c:var(--tomato);background:var(--c);color:var(--paper);width:clamp(66px,8vw,96px);height:clamp(300px,34vw,380px);writing-mode:vertical-rl;display:flex;align-items:center;justify-content:space-between;padding:16px 0;box-shadow:inset -8px 0 0 rgb(0 0 0 / .14),inset 0 10px 0 rgb(255 255 255 / .12)}
 .bk b{font:400 clamp(17px,1.9vw,24px)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
@@ -621,12 +658,24 @@ body.book #top section.pgw{background:var(--paper)}
 @media(max-width:760px){.fitgrid{grid-template-columns:1fr}}
 
 /* stamp cut-outs */
-.stp svg.cut{display:block;width:78%;max-width:130px;height:auto;margin:0 auto 6px;filter:drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(3px 4px 0 rgb(46 20 38 / .35));animation:bob 3.6s ease-in-out infinite}
+.stp svg.cut{display:block;width:78%;max-width:130px;height:auto;margin:0 auto 6px;filter:drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(3px 4px 0 rgb(46 20 38 / .35));animation:stbob 3.6s ease-in-out infinite}
 .stampgrid .stp:nth-child(2n) svg.cut{animation-delay:-1.2s}.stampgrid .stp:nth-child(3n) svg.cut{animation-delay:-2.4s}
 .stp.round svg.cut{width:62%}
 .stp{mix-blend-mode:normal}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes stbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.stp svg.cut{animation:none}}
+
+/* roots + her */
+.roots{background:var(--lemon)}
+.her{background:var(--pink)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,34px);margin-top:26px}
+.cards3>div{background:var(--paper);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px 22px 22px}
+.cards3>div:nth-child(1){rotate:-1.2deg}.cards3>div:nth-child(3){rotate:1deg}
+.cards3 h3{font:400 28px/1 var(--disp);text-transform:uppercase;margin:0 0 4px}
+.cards3 p{font:italic 19px/1.3 var(--serif);margin:0 0 10px}
+.wardrobe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,30px);margin-top:44px}.wardrobe .polaroid{max-width:none}@media(max-width:860px){.wardrobe{grid-template-columns:1fr 1fr}}
+.mandala{display:block;width:120px;height:120px;margin:0 0 -10px auto;animation:spin 40s linear infinite}
+@media(max-width:860px){.cards3{grid-template-columns:1fr}}
 /* first-person scribbles */
 .fp{display:block;height:auto;width:fit-content;max-width:min(360px,88%);margin:18px 0 26px auto;padding:16px 20px 12px;background:#fffaf2;color:var(--ink);font:600 25px/1.2 var(--hand);rotate:-2deg;position:relative;box-shadow:3px 5px 0 rgb(0 0 0 / .22);clip-path:polygon(0 4%,6% 0,20% 3%,38% 0,55% 3%,72% 0,90% 2%,100% 0,98% 30%,100% 62%,97% 100%,78% 97%,60% 100%,40% 97%,22% 100%,4% 97%,0 70%,2% 36%)}
 .fp::before{content:"";position:absolute;inset:auto 12px 10px 12px;height:2px;background:repeating-linear-gradient(90deg,var(--tomato) 0 6px,transparent 6px 10px);opacity:.35}
@@ -634,6 +683,83 @@ body.book #top section.pgw{background:var(--paper)}
 .fp .dt{position:absolute;top:-2px;left:12px;font:700 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--tomato);color:var(--paper);padding:2px 6px;rotate:2deg}
 .fp:nth-of-type(2n){rotate:1.6deg}
 @media(max-width:760px){.fp{margin-inline:auto;font-size:22px}}
+
+/* her illustrated stickers */
+.ill{flex:0 0 auto;width:clamp(150px,19vw,250px);height:auto;margin-left:auto;animation:float 5.5s ease-in-out infinite;transform-origin:50% 90%;filter:drop-shadow(6px 8px 0 rgba(46,20,38,.18));transition:scale .25s cubic-bezier(.3,1.6,.5,1)}
+.ill:hover{scale:1.06}
+.torn img.pic{position:absolute;inset:4% 6%;width:88%;height:92%;object-fit:contain;animation:float 5.5s ease-in-out infinite;filter:drop-shadow(6px 8px 0 rgba(46,20,38,.25))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@media(max-width:700px){.ill{width:170px;margin:4px auto 0}}
+@media(prefers-reduced-motion:reduce){.ill,.torn img.pic{animation:none}}
+.cut.art img{display:block;width:auto;max-width:100%;max-height:min(58vh,520px);margin:0 auto;animation:float 6s ease-in-out infinite;filter:drop-shadow(8px 10px 0 rgba(46,20,38,.25))}
+@media(max-width:600px){.cut.art img{max-height:52vh}}
+@media(prefers-reduced-motion:reduce){.cut.art img{animation:none}}
+
+/* overlap layout for her illustrations */
+.ch.hi{display:grid;grid-template-columns:minmax(0,max-content) minmax(220px,1fr);grid-template-rows:auto 1fr;column-gap:0;align-items:start}
+.ch.hi .ransom{grid-column:1;grid-row:1;position:relative;z-index:1}
+.ch.hi p{grid-column:1;grid-row:2;margin-top:18px}
+.ch.hi .ill{grid-column:2;grid-row:1/3;justify-self:start;width:clamp(240px,27vw,370px);margin:-50px 0 -30px calc(-1*clamp(30px,5vw,80px));position:relative;z-index:5}
+#clock .ch.hi .ill{rotate:6deg}#roots .ch.hi .ill{rotate:-5deg}#stamps .ch.hi .ill{rotate:3deg;margin-top:-70px}#her .ch.hi .ill{rotate:-4deg}
+.ch.hi + *{position:relative;z-index:2}
+.vis img.pop{position:absolute;left:50%;top:-9%;height:118%;width:auto;max-width:125%;object-fit:contain;translate:-50% 0;z-index:3;animation:float 5.5s ease-in-out infinite;filter:drop-shadow(10px 12px 0 rgba(46,20,38,.28))}
+.feat.flip .vis img.pop{left:44%}
+.vis .num{z-index:4}
+.cut.art{max-width:640px;margin-top:clamp(40px,6vw,110px);translate:none}
+@media(max-width:600px){.cut.art{max-width:340px;margin-top:calc(12px + 37vw);translate:none}}
+.cut.art img{height:auto!important;width:auto;max-width:100%;max-height:min(80vh,720px);object-fit:contain;aspect-ratio:700/828}
+@media(max-width:700px){.ch.hi{display:flex}.ch.hi .ill{width:250px;margin:6px auto -50px!important;display:block}.vis img.pop{height:110%;top:-5%}}
+@media(max-width:600px){.cut.art img{max-height:42vh}}
+@media(prefers-reduced-motion:reduce){.vis img.pop{animation:none}}
+
+/* compact contents */
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,30px);align-items:start}
+.toc .tg{background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:18px 20px 10px;rotate:var(--rot);position:relative}
+.toc .tg h3{display:flex;flex-direction:column;margin:-34px 0 8px;align-items:flex-start}
+.toc .tg h3 span{font:clamp(24px,2.2vw,30px)/1 var(--disp);text-transform:uppercase;background:var(--tomato);color:var(--paper);padding:6px 12px 4px;border:2px solid var(--ink);rotate:-2deg}
+.toc .tg h3 i{font:italic 17px/1.2 var(--serif);margin-top:8px;opacity:.75}
+.toc a{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:center;min-height:0;padding:7px 0;border:0;border-bottom:1.5px dashed rgb(46 20 38 / .3);background:none;box-shadow:none;transition:none}
+.toc a:last-child{border-bottom:0}
+.toc a:hover{transform:translateX(4px);box-shadow:none}
+.toc a b{grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c);border:2px solid var(--ink);font:17px/1 var(--disp)}
+.toc a span{margin:0;font:clamp(17px,1.35vw,20px)/1.1 var(--serif);font-weight:400}
+.toc a small{margin:1px 0 0;font-size:12.5px;font-weight:500;opacity:.7}
+.toc a.big{grid-column:auto}
+@media(max-width:900px){.toc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.toc .tg:last-child{grid-column:1/-1}}
+@media(max-width:600px){.toc{grid-template-columns:minmax(0,1fr);gap:40px}.toc .tg:last-child{grid-column:auto}.toc a small{display:none}.toc a{padding:5px 0}.toc a b{width:32px;height:32px;font-size:15px}}
+.polaroid .ph img{width:100%;height:100%;object-fit:contain;display:block;padding:6px}
+.ph .deg{display:grid;place-content:center;text-align:center;font:clamp(40px,5vw,64px)/.9 var(--disp);color:var(--ink)}
+.ph .deg i{display:block;font:italic 18px/1.2 var(--serif);margin-top:8px}.ph .deg small{display:block;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-top:10px;opacity:.7}
+.pols{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pols .ph span{font-size:clamp(30px,3.3vw,50px);text-align:center;line-height:.95}
+.pols .polaroid:nth-child(4){transform:rotate(2.5deg) translateY(10px)}
+.pols .polaroid.pet .ph{overflow:visible;position:relative}
+.pols .polaroid.pet .ph img{position:absolute;left:50%;bottom:4%;height:132%;width:auto;max-width:none;padding:0;translate:-50% 0;object-fit:contain;animation:float 5.5s ease-in-out infinite;filter:drop-shadow(5px 7px 0 rgba(46,20,38,.25))}
+@media(max-width:900px){.pols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pols{row-gap:34px}.pols .polaroid.pet .ph img{height:112%}}
+.sidegrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,28vw,380px);gap:clamp(20px,3vw,44px);align-items:center}
+.sidegrid .side{width:100%;height:auto;animation:float 5.5s ease-in-out infinite;filter:drop-shadow(8px 10px 0 rgba(46,20,38,.2));transition:scale .25s}
+.sidegrid .side:hover{scale:1.04}
+#roots .sidegrid .cards3{grid-template-columns:1fr;margin-top:0}#roots .sidegrid .side{rotate:-3deg}
+#stamps .sidegrid .stampgrid{grid-template-columns:repeat(3,minmax(0,1fr))}#stamps .sidegrid .side{rotate:3deg}
+@media(max-width:760px){.sidegrid{grid-template-columns:1fr}.sidegrid .side{width:240px;margin:0 auto;order:-1}#stamps .sidegrid .stampgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.sidegrid .side{animation:none}}
+.pcard{position:relative;background:var(--paper);padding:56px 18px 86px;rotate:2deg;box-shadow:8px 10px 0 rgba(46,20,38,.85);border:12px solid transparent;border-image:repeating-linear-gradient(-45deg,var(--tomato) 0 14px,var(--paper) 14px 24px,var(--cobalt) 24px 38px,var(--paper) 38px 48px) 12}
+.pcard::before{content:"";position:absolute;inset:10px;border:1.5px dashed rgb(46 20 38 / .35);pointer-events:none}
+.pcard .side{display:block;width:88%;margin:-90px auto 0;rotate:-2deg!important;position:relative;z-index:2}
+.pc-stamp{position:absolute;bottom:12px;right:14px;width:62px;height:72px;display:grid;place-content:center;text-align:center;font-size:22px;color:var(--tomato);background:var(--pink);outline:3px dotted var(--paper);outline-offset:-5px;border:2px solid var(--tomato);rotate:4deg;z-index:3}
+.pc-stamp b{display:block;font:9px/1 var(--sans);font-weight:800;letter-spacing:.08em;margin-top:4px}
+.pc-mark{position:absolute;bottom:26px;right:46px;width:70px;height:70px;border:2.5px solid rgb(94 42 79 / .55);border-radius:50%;display:grid;place-content:center;text-align:center;font:700 10px/1.25 var(--sans);letter-spacing:.1em;color:rgb(94 42 79 / .7);rotate:-14deg;z-index:3}
+.pc-hi{position:absolute;left:18px;bottom:22px;max-width:52%;font:clamp(20px,1.8vw,26px)/1 var(--hand);color:var(--tomato);rotate:-4deg;z-index:3}
+@media(max-width:760px){.pcard{width:270px;margin:60px auto 0;order:-1}.pcard .side{width:92%;margin:-80px auto 0}}
+#road .sidegrid .side{rotate:3deg}
+@media(min-width:761px){#road .sidegrid .badges{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1101px){#fame .sidegrid .ribbons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#fame .sidegrid .side{rotate:-3deg}
+.backp .hi{display:block;width:clamp(220px,24vw,330px);height:auto;margin:18px 0 -40px;rotate:-3deg;animation:float 5.5s ease-in-out infinite;filter:drop-shadow(8px 10px 0 rgba(46,20,38,.2))}
+.backp .row{align-items:start}
+@media(max-width:760px){.backp .hi{margin:16px auto 0;width:240px}}
+@media(prefers-reduced-motion:reduce){.backp .hi{animation:none}}
 </style>
 </head>
 <body>
@@ -651,15 +777,7 @@ body.book #top section.pgw{background:var(--paper)}
  <div class="wrap">
   <div class="top"><span>Vol. 1 · Winter 2026</span><span>The Do-It-All Issue</span><span>Edited by Claude</span></div>
   <h1 class="wordmark">Akarshi<span>Jain</span></h1>
-  <div class="cut" aria-hidden="true">
-   <svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
-    <defs><pattern id="ht" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#2e1426" opacity=".35"/></pattern>
-    <clipPath id="sil"><path d="M200 40c56 0 92 44 92 104 0 44-20 80-48 96 70 14 126 62 136 150 4 40 8 80 8 130H12c0-50 4-90 8-130 10-88 66-136 136-150-28-16-48-52-48-96 0-60 36-104 92-104z"/></clipPath></defs>
-    <path d="M200 40c56 0 92 44 92 104 0 44-20 80-48 96 70 14 126 62 136 150 4 40 8 80 8 130H12c0-50 4-90 8-130 10-88 66-136 136-150-28-16-48-52-48-96 0-60 36-104 92-104z" fill="#5e2a4f" stroke="#fff7ea" stroke-width="14"/>
-    <g clip-path="url(#sil)"><rect width="400" height="520" fill="url(#ht)"/><circle cx="300" cy="120" r="90" fill="#f6d0d6" opacity=".8"/></g>
-   </svg>
-   <span class="proof">your cut-out photo here</span>
-  </div>
+  <div class="cut art"><img src="img/ill-cover.webp" alt="Illustrated portrait of Akarshi in a plum blazer" width="700" height="828"></div>
   <ul class="lines l">
    <li><b>Under the hood</b><span>The skills behind the smile, and how she got here</span></li>
    <li><b>Reading the brain</b><span>Brain waves, turned into pictures anyone can read</span></li>
@@ -729,7 +847,7 @@ body.book #top section.pgw{background:var(--paper)}
 
 <section class="band profile" id="profile" data-c="var(--cobalt)">
  <div class="wrap">
-  <div class="ch"><h2>Why people love <i>working with her</i></h2><p>Nobody has to be talked into working with Akarshi. Ask around and the same four reasons keep coming up. She picks her people and her projects carefully, and they tend to pick her right back.</p></div>
+  <div class="ch"><h2>Why people love <i>working&nbsp;with&nbsp;her</i></h2><p>Nobody has to be talked into working with Akarshi. Ask around and the same four reasons keep coming up. She picks her people and her projects carefully, and they tend to pick her right back.</p></div>
   <div class="arch" id="arch"></div>
  </div>
 </section>
@@ -823,7 +941,10 @@ body.book #top section.pgw{background:var(--paper)}
 <section class="band fame" id="fame" data-c="var(--cobalt)">
  <div class="wrap">
   <div class="ch"><h2 class="ransom" data-ransom="Hall of fame">Hall of fame</h2><p>Ribbons, rosettes and the odd certificate, pinned where everyone can admire them.</p></div>
+  <div class="sidegrid">
   <div class="ribbons" id="ribbons"></div>
+  <img class="side" src="img/ill-trophy.webp" alt="Illustrated Akarshi in a sparkly gown holding a trophy and a rosette" loading="lazy">
+  </div>
  </div>
 </section>
 
@@ -849,7 +970,7 @@ body.book #top section.pgw{background:var(--paper)}
    <div class="post" style="right:0;bottom:-120px" aria-hidden="true"><div><span><b>01</b>The Do-It-All Issue</span></div></div>
    <span class="kick">From the editor's desk</span>
    <h2 style="margin-top:18px">A word from the <i>editor</i></h2>
-   <div class="polaroid" style="--c:var(--sky)"><span class="tape"></span><div class="ph"><span class="proof" style="color:var(--ink)">portrait goes here</span></div><span class="cap">Our cover star</span></div>
+   <div class="polaroid" style="--c:var(--sky)"><span class="tape"></span><div class="ph"><svg viewBox="0 0 200 200" width="78%" aria-hidden="true"><rect x="40" y="70" width="70" height="90" rx="4" fill="#fff7ea" stroke="#2e1426" stroke-width="5"/><path d="M52 92h46M52 108h46M52 124h30" stroke="#2e1426" stroke-width="4" stroke-linecap="round"/><path d="M58 138l9 9 18-18" fill="none" stroke="#c2385f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(35 140 90)"><rect x="132" y="30" width="16" height="96" rx="3" fill="#c2385f" stroke="#2e1426" stroke-width="5"/><path d="M132 126l8 18 8-18z" fill="#fff7ea" stroke="#2e1426" stroke-width="4" stroke-linejoin="round"/></g><path d="M128 150h40v18a14 14 0 0 1-14 14h-12a14 14 0 0 1-14-14z" fill="#f4a988" stroke="#2e1426" stroke-width="5"/><path d="M168 156h6a8 8 0 0 1 0 16h-6" fill="none" stroke="#2e1426" stroke-width="5"/><path d="M140 140q4-8 0-14M154 140q4-8 0-14" fill="none" stroke="#5e2a4f" stroke-width="3" stroke-linecap="round"/></svg></div><span class="cap">Red pen, ready</span></div>
   </div>
   <div>
    <p class="lede">Most profiles ask a subject to pick a lane. We tried. Akarshi kept answering &ldquo;all of the above,&rdquo; and after a few pages so will you.</p>
@@ -892,7 +1013,10 @@ body.book #top section.pgw{background:var(--paper)}
 <section class="band road" id="road" data-c="var(--tomato)">
  <div class="wrap">
   <div class="ch"><h2 class="ransom" data-ransom="Conference call">Conference call</h2><p>Dispatches from the conferences she's attended: the talks, the people, and what she brought home.</p></div>
+  <div class="sidegrid">
   <div class="badges" id="badges"></div>
+  <img class="side" src="img/ill-stage.webp" alt="Illustrated Akarshi with a lanyard and microphone, an audience cheering behind her" loading="lazy">
+  </div>
  </div>
 </section>
 
@@ -917,10 +1041,28 @@ body.book #top section.pgw{background:var(--paper)}
  </div>
 </section>
 
+<section class="band roots" id="roots" data-c="var(--tomato)">
+ <div class="wrap">
+  <svg class="mandala" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#2e1426" stroke-width="2"><circle cx="50" cy="50" r="10" fill="#c2385f"/><circle cx="50" cy="50" r="22"/><ellipse cx="50" cy="24" rx="7" ry="14" fill="#fff7ea" transform="rotate(0 50 50)"/><ellipse cx="50" cy="24" rx="7" ry="14" fill="#fff7ea" transform="rotate(45 50 50)"/><ellipse cx="50" cy="24" rx="7" ry="14" fill="#fff7ea" transform="rotate(90 50 50)"/><ellipse cx="50" cy="24" rx="7" ry="14" fill="#fff7ea" transform="rotate(135 50 50)"/><ellipse cx="50" cy="24" rx="7" ry="14" fill="#fff7ea" transform="rotate(180 50 50)"/><ellipse cx="50" cy="24" rx="7" ry="14" fill="#fff7ea" transform="rotate(225 50 50)"/><ellipse cx="50" cy="24" rx="7" ry="14" fill="#fff7ea" transform="rotate(270 50 50)"/><ellipse cx="50" cy="24" rx="7" ry="14" fill="#fff7ea" transform="rotate(315 50 50)"/></g></svg>
+  <div class="ch"><h2 class="ransom" data-ransom="Roots and wings">Roots and wings</h2><p>Every story has a first chapter. Hers starts in India: the roots that keep her grounded, and the wings that got her all the way to the Bay.</p></div>
+  <div class="sidegrid">
+  <div class="cards3">
+   <div><h3>Where she comes from</h3><p>Home, family and the place that shaped her.</p><span class="proof">in her words</span></div>
+   <div><h3>What she carries</h3><p>Traditions, festivals, food and values she brought with her.</p><span class="proof">in her words</span></div>
+   <div><h3>Both worlds</h3><p>How her heritage shows up in the way she works and lives.</p><span class="proof">in her words</span></div>
+  </div>
+  <img class="side" src="img/ill-lehenga.webp" alt="Illustrated Akarshi twirling in a black and gold lehenga" loading="lazy">
+  </div>
+ </div>
+</section>
+
 <section class="band stamps" id="stamps" data-c="var(--tomato)">
  <div class="wrap">
   <div class="ch"><h2 class="ransom" data-ransom="Passport stamps">Passport stamps</h2><p>Made in India, smitten with the Bay Area, and rarely in one place for long. Some people collect fridge magnets. Akarshi collects time zones.</p></div>
+  <div class="sidegrid">
   <div class="stampgrid" id="stampgrid"></div>
+  <div class="pcard side-wrap"><span class="pc-stamp" aria-hidden="true">✈<b>AIR MAIL</b></span><span class="pc-mark" aria-hidden="true">WORLD<br>·2026·</span><img class="side" src="img/ill-travel.webp" alt="Illustrated Akarshi with a suitcase, passport and the Golden Gate Bridge" loading="lazy"><span class="pc-hi">Wish you were here!</span></div>
+  </div>
   <p class="proofnote"><span class="proof">one line per place: the best meal, the best memory, or the moment it changed how she sees things</span></p>
  </div>
 </section>
@@ -941,6 +1083,17 @@ body.book #top section.pgw{background:var(--paper)}
   <div class="ch"><h2 class="ransom" data-ransom="The bookshelf">The bookshelf</h2><p>Six books with a permanent spot, and they have a lot in common: kindness, second chances, and the people who quietly change us. Read them in order and you'll have a fair idea of what Akarshi believes.</p></div>
   <div class="books"><div class="bk" style="--c:var(--tomato)"><b>Tuesdays with Morrie</b><span>Mitch Albom</span></div><div class="bk" style="--c:var(--cobalt)"><b>The Five People You Meet in Heaven</b><span>Mitch Albom</span></div><div class="bk" style="--c:var(--lilac);color:var(--ink)"><b>For One More Day</b><span>Mitch Albom</span></div><div class="bk" style="--c:#8e3b66"><b>The Midnight Library</b><span>Matt Haig</span></div><div class="bk" style="--c:var(--ink)"><b>A Man Called Ove</b><span>Fredrik Backman</span></div><div class="bk" style="--c:var(--lemon);color:var(--ink)"><b>The Boy, the Mole, the Fox and the Horse</b><span>Charlie Mackesy</span></div><div class="bk ghost tilt"><b>Up next</b><span>on the pile</span></div></div>
   <div class="booknotes"><div><h3>Tuesdays with Morrie</h3><p>A student, his old professor and the lessons that matter most.</p><span class="proof">why it stuck with her, in a line or two</span></div><div><h3>The Five People You Meet in Heaven</h3><p>Every life touches others in ways we never see.</p><span class="proof">why it stuck with her, in a line or two</span></div><div><h3>For One More Day</h3><p>What you would say with one more day alongside someone you lost.</p><span class="proof">why it stuck with her, in a line or two</span></div><div><h3>The Midnight Library</h3><p>Every life you could have lived, and the one worth choosing.</p><span class="proof">why it stuck with her, in a line or two</span></div><div><h3>A Man Called Ove</h3><p>A grumpy neighbour, a new family next door, and a heart that opens.</p><span class="proof">why it stuck with her, in a line or two</span></div><div><h3>The Boy, the Mole, the Fox and the Horse</h3><p>Kindness, courage and friendship, drawn in ink.</p><span class="proof">why it stuck with her, in a line or two</span></div></div>
+ </div>
+</section>
+
+<section class="band her" id="her" data-c="var(--cobalt)">
+ <div class="wrap">
+  <div class="ch hi"><h2 class="ransom" data-ransom="Proudly, a woman">Proudly, a woman</h2><p>A woman in tech, and loving every minute of it. This page is hers: what being a woman means to her, the women who lit the way, and the room she's making for the ones coming next.</p><img class="ill" src="img/ill-journal.webp" alt="Illustrated Akarshi in a pink dress, journaling with a coffee" loading="lazy"></div>
+  <div class="cards3">
+   <div><h3>What she loves about it</h3><p>The joy, the strength and the sparkle.</p><span class="proof">in her words</span></div>
+   <div><h3>Women who lit the way</h3><p>The mentors, friends and family who showed her how.</p><span class="proof">in her words</span></div>
+   <div><h3>Holding the door</h3><p>What she does for the women coming up next.</p><span class="proof">in her words</span></div>
+  </div>
  </div>
 </section>
 
@@ -966,7 +1119,7 @@ body.book #top section.pgw{background:var(--paper)}
   <h2>Say hello<i>The door is open and the kettle is on</i></h2>
   <div class="mentor"><span class="badge">Now open</span><div><b>Mentoring sessions</b><p>Breaking into tech, growing as an engineer, or figuring out the next step? Akarshi sets aside time to mentor, because someone once did the same for her. Drop her a note.</p><span class="proof">how to book: link or email</span></div></div>
   <div class="row">
-   <p>If something in these pages sparked an idea, a question or a good argument, she'd love to hear it.</p>
+   <div><p>If something in these pages sparked an idea, a question or a good argument, she'd love to hear it.</p><img class="hi" src="img/ill-hello.webp" alt="Illustrated Akarshi waving hello by an open door" loading="lazy"></div>
    <div class="links">
     <a href="mailto:ajakarshi@gmail.com"><b>Email</b><span>ajakarshi@gmail.com</span></a>
     <a href="https://linkedin.com/in/akarshijain"><b>LinkedIn</b><span>linkedin.com/in/akarshijain</span></a>
@@ -986,20 +1139,20 @@ const $=id=>document.getElementById(id);
 const P='<span class="proof">';
 
 const F=[
- {id:"f1",dek:"Brain-wave recordings look like squiggles to most of us. She turned them into colourful maps of the brain that anyone can read. Science meets art, with a soft spot for mental health.",w:"health",hl:"Reading the brain",sub:"one wave at a time",n:"She calls it",via:"qEEG visualization <small style=\"font:inherit;opacity:.7\">(a brain-wave map)</small>",extra:'<div class="clip"><span class="kick">Also in this story</span><b>Her research paper on mental health and stress</b><span class="proof">title, venue and finding</span></div>',bg:"var(--sky)",a2:"var(--pink)",ill:'<svg viewBox="0 0 200 200"><path d="M10 100 H50 L62 50 L80 160 L96 70 L110 120 L122 100 H190" fill="none" stroke="#2e1426" stroke-width="5" stroke-linejoin="round"/><path d="M10 140 C40 125 60 160 90 145 S140 120 190 140" fill="none" stroke="#5e2a4f" stroke-width="4"/></svg>'},
- {id:"f2",dek:"She builds the locks and alarms for apps that live in the cloud, on all four of the big cloud providers. Her one-click way to lock down a hacked computer in under five seconds is now patent pending. Trust nobody by default, protect everybody.",w:"people's security",hl:"Cloud cover",sub:"keeping people safe, rain or shine",n:"She calls it",via:"CloudSecure",bg:"var(--ink)",fg:"var(--paper)",dark:1,a2:"var(--cobalt)",ill:'<svg viewBox="0 0 200 200"><path d="M100 20 L165 45 V100 C165 140 135 165 100 180 C65 165 35 140 35 100 V45 Z" fill="#f4a988" stroke="#2e1426" stroke-width="5"/><path d="M72 100 L92 120 L132 78" fill="none" stroke="#2e1426" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
- {id:"f3",dek:"A helper that does the digging and double-checking for people, so the busywork disappears and the hours come back. She named it Snoopy, because it does the snooping so you don't have to.",w:"people's time and effort",hl:"Time well saved",sub:"tools that give people their hours back",n:"She calls it",via:"Snoopy",bg:"var(--lemon)",a2:"var(--tomato)",ill:'<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="#fff7ea" stroke="#2e1426" stroke-width="5"/><path d="M100 100 V48 M100 100 L136 120" stroke="#2e1426" stroke-width="7" stroke-linecap="round"/><path d="M100 22 A78 78 0 0 1 172 72" fill="none" stroke="#5e2a4f" stroke-width="10"/><circle cx="100" cy="100" r="8" fill="#c2385f"/></svg>'},
- {id:"f4",dek:"Before the clouds, there were creators. She built the behind-the-scenes systems that sorted through 5 million+ online creator profiles every day. Big data, in service of the little guys.",w:"small businesses",hl:"Small business,",sub:"big deal",n:"Where",via:"Good Glamm Group",bg:"var(--pink)",a2:"var(--lemon)",ill:'<svg viewBox="0 0 200 200"><rect x="40" y="80" width="120" height="95" fill="#fff7ea" stroke="#2e1426" stroke-width="5"/><path d="M30 80 L45 40 H155 L170 80 Z" fill="#c2385f" stroke="#2e1426" stroke-width="5"/><rect x="85" y="120" width="30" height="55" fill="#5e2a4f" stroke="#2e1426" stroke-width="4"/><rect x="52" y="100" width="24" height="22" fill="#fbe5d6" stroke="#2e1426" stroke-width="3"/><rect x="124" y="100" width="24" height="22" fill="#fbe5d6" stroke="#2e1426" stroke-width="3"/></svg>'},
- {id:"f5",dek:"Referrals, mock interviews and a well-timed nudge. She remembers who held the door for her, so she props it open for whoever's next.",w:"job opportunities",hl:"Opportunity knocks",sub:"and she holds the door open",n:"What she does about it",via:"",bg:"var(--mint)",a2:"var(--lilac)",ill:'<svg viewBox="0 0 200 200"><rect x="40" y="65" width="120" height="95" rx="12" fill="#f4a988" stroke="#2e1426" stroke-width="5"/><path d="M78 65 V45 H122 V65" fill="none" stroke="#2e1426" stroke-width="5"/><path d="M40 105 H160" stroke="#2e1426" stroke-width="4"/><rect x="88" y="95" width="24" height="20" rx="4" fill="#c2385f" stroke="#2e1426" stroke-width="3"/></svg>'},
- {id:"f6",dek:"A platform that turns a newcomer's chaotic first week into a guided one. Fewer “where's that doc?” moments, more first commits.",w:"learning",hl:"Always in beta",sub:"forever learning, never finished",n:"The project",via:"A learning platform for newcomers",bg:"var(--lilac)",a2:"var(--sky)",ill:'<svg viewBox="0 0 200 200"><path d="M100 55 C80 40 45 40 25 48 V160 C45 152 80 152 100 168 C120 152 155 152 175 160 V48 C155 40 120 40 100 55 Z" fill="#fff7ea" stroke="#2e1426" stroke-width="5"/><path d="M100 55 V168" stroke="#2e1426" stroke-width="4"/><path d="M42 75 H82 M42 95 H80 M42 115 H84 M118 75 H158 M118 95 H150" stroke="#5e2a4f" stroke-width="5"/></svg>'},
- {id:"f7",dek:"Two computer science degrees, a blog called x_plained, and one rule: if she learned it, you should get to learn it too.",w:"education",hl:"Each one,",sub:"teach one",n:"Why she started",via:'<a href="https://medium.com/@akarshijain" target="_blank" rel="noopener" style="text-decoration:underline">x_plained</a>, her blog on Medium',q:["What education means to her","Why she started x_plained"],pull:"Each one, teach one.",extra:'<div class="grads"><figure class="polaroid" style="--c:var(--sky);margin:0"><span class="tape"></span><div class="ph"><span class="proof" style="color:var(--ink)">graduation photo</span></div><figcaption class="cap">M.S., University at Buffalo</figcaption></figure><figure class="polaroid" style="--c:var(--pink);margin:0"><span class="tape"></span><div class="ph"><span class="proof" style="color:var(--ink)">graduation photo</span></div><figcaption class="cap">B.Tech., VIT</figcaption></figure></div>',bg:"var(--paper)",a2:"var(--mint)",ill:'<svg viewBox="0 0 200 200"><path d="M100 40 L185 78 L100 116 L15 78 Z" fill="#2e1426"/><path d="M55 96 V138 C75 158 125 158 145 138 V96 L100 116 Z" fill="#f4a988" stroke="#2e1426" stroke-width="5"/><path d="M178 82 V140" stroke="#5e2a4f" stroke-width="5"/><circle cx="178" cy="146" r="9" fill="#5e2a4f"/></svg>'},
- {id:"f8",dek:"Dance socials where nobody needs experience and everyone ends up on the floor. Community, debugged.",w:"community",hl:"Where she moves",sub:"dance socials that move people",n:"She calls it",via:"Where She Moves",extra:'<div class="clip"><span class="kick">Credentials</span><b>She holds a diploma in classical dance</b><span class="proof">the school and the classical form</span></div>',bg:"var(--lilac)",a2:"var(--lemon)",ill:'<svg viewBox="0 0 200 200"><circle cx="100" cy="38" r="16" fill="#2e1426"/><path d="M100 56 C96 80 92 96 100 112 L78 160 M100 112 L128 156 M98 72 L60 50 M98 72 L140 88 L162 66" fill="none" stroke="#2e1426" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 112 C96 104 108 104 118 112 L132 140 L70 140 Z" fill="#c2385f" stroke="#2e1426" stroke-width="4"/><g fill="#f6d0d6" stroke="#2e1426" stroke-width="3"><circle cx="40" cy="120" r="8"/><circle cx="168" cy="130" r="6"/></g><path d="M30 80 q8 -10 16 0 M156 40 q8 -10 16 0" stroke="#5e2a4f" stroke-width="4" fill="none"/></svg>'},
+ {id:"f1",img:"img/ill-brain.webp",alt:"Illustrated Akarshi reading a glowing brain map on a tablet",dek:"Brain-wave recordings look like squiggles to most of us. She turned them into colourful maps of the brain that anyone can read. Science meets art, with a soft spot for mental health.",w:"health",hl:"Reading the brain",sub:"one wave at a time",n:"She calls it",via:"qEEG visualization <small style=\"font:inherit;opacity:.7\">(a brain-wave map)</small>",extra:'<div class="clip"><span class="kick">Also in this story</span><b>Her research paper on mental health and stress</b><span class="proof">title, venue and finding</span></div>',bg:"var(--sky)",a2:"var(--pink)",ill:'<svg viewBox="0 0 200 200"><path d="M10 100 H50 L62 50 L80 160 L96 70 L110 120 L122 100 H190" fill="none" stroke="#2e1426" stroke-width="5" stroke-linejoin="round"/><path d="M10 140 C40 125 60 160 90 145 S140 120 190 140" fill="none" stroke="#5e2a4f" stroke-width="4"/></svg>'},
+ {id:"f2",img:"img/ill-laptop.webp",alt:"Illustrated Akarshi at her laptop with a cloud and shield",dek:"At her current job she's absolutely crushing it in cloud security. She builds the locks and alarms for apps that live in the cloud, on all four of the big cloud providers, and her one-click way to lock down a hacked computer in under five seconds is now patent pending. Trust nobody by default, protect everybody.",w:"people's security",hl:"Cloud cover",sub:"keeping people safe, rain or shine",n:"At her day job",via:"crushing it, one cloud at a time",bg:"var(--ink)",fg:"var(--paper)",dark:1,a2:"var(--cobalt)",ill:'<svg viewBox="0 0 200 200"><path d="M100 20 L165 45 V100 C165 140 135 165 100 180 C65 165 35 140 35 100 V45 Z" fill="#f4a988" stroke="#2e1426" stroke-width="5"/><path d="M72 100 L92 120 L132 78" fill="none" stroke="#2e1426" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
+ {id:"f3",img:"img/ill-mic.webp",alt:"Illustrated Akarshi presenting on stage with a microphone",dek:"A helper that does the digging and double-checking for people, so the busywork disappears and the hours come back. She named it Snoopy, because it does the snooping so you don't have to.",w:"people's time and effort",hl:"Time well saved",sub:"tools that give people their hours back",n:"She calls it",via:"Snoopy",bg:"var(--lemon)",a2:"var(--tomato)",ill:'<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="#fff7ea" stroke="#2e1426" stroke-width="5"/><path d="M100 100 V48 M100 100 L136 120" stroke="#2e1426" stroke-width="7" stroke-linecap="round"/><path d="M100 22 A78 78 0 0 1 172 72" fill="none" stroke="#5e2a4f" stroke-width="10"/><circle cx="100" cy="100" r="8" fill="#c2385f"/></svg>'},
+ {id:"f4",img:"img/ill-shop.webp",alt:"Illustrated Akarshi with a laptop and shopping bags outside a little shop",dek:"Before the clouds, there were creators. She built the behind-the-scenes systems that sorted through 5 million+ online creator profiles every day. Big data, in service of the little guys.",w:"small businesses",hl:"Small business,",sub:"big deal",n:"Where",via:"Good Glamm Group",bg:"var(--pink)",a2:"var(--lemon)",ill:'<svg viewBox="0 0 200 200"><rect x="40" y="80" width="120" height="95" fill="#fff7ea" stroke="#2e1426" stroke-width="5"/><path d="M30 80 L45 40 H155 L170 80 Z" fill="#c2385f" stroke="#2e1426" stroke-width="5"/><rect x="85" y="120" width="30" height="55" fill="#5e2a4f" stroke="#2e1426" stroke-width="4"/><rect x="52" y="100" width="24" height="22" fill="#fbe5d6" stroke="#2e1426" stroke-width="3"/><rect x="124" y="100" width="24" height="22" fill="#fbe5d6" stroke="#2e1426" stroke-width="3"/></svg>'},
+ {id:"f5",img:"img/ill-door.webp",alt:"Illustrated Akarshi holding a door open over a welcome mat",dek:"Referrals, mock interviews and a well-timed nudge. She remembers who held the door for her, so she props it open for whoever's next.",w:"job opportunities",hl:"Opportunity knocks",sub:"and she holds the door open",n:"What she does about it",via:"",bg:"var(--mint)",a2:"var(--lilac)",ill:'<svg viewBox="0 0 200 200"><rect x="40" y="65" width="120" height="95" rx="12" fill="#f4a988" stroke="#2e1426" stroke-width="5"/><path d="M78 65 V45 H122 V65" fill="none" stroke="#2e1426" stroke-width="5"/><path d="M40 105 H160" stroke="#2e1426" stroke-width="4"/><rect x="88" y="95" width="24" height="20" rx="4" fill="#c2385f" stroke="#2e1426" stroke-width="3"/></svg>'},
+ {id:"f6",img:"img/ill-beta.webp",alt:"Illustrated Akarshi at her laptop with coffee, books and sticky notes",dek:"A platform that turns a newcomer's chaotic first week into a guided one. Fewer “where's that doc?” moments, more first commits.",w:"learning",hl:"Always in beta",sub:"forever learning, never finished",n:"The project",via:"A learning platform for newcomers",bg:"var(--lilac)",a2:"var(--sky)",ill:'<svg viewBox="0 0 200 200"><path d="M100 55 C80 40 45 40 25 48 V160 C45 152 80 152 100 168 C120 152 155 152 175 160 V48 C155 40 120 40 100 55 Z" fill="#fff7ea" stroke="#2e1426" stroke-width="5"/><path d="M100 55 V168" stroke="#2e1426" stroke-width="4"/><path d="M42 75 H82 M42 95 H80 M42 115 H84 M118 75 H158 M118 95 H150" stroke="#5e2a4f" stroke-width="5"/></svg>'},
+ {id:"f7",img:"img/ill-grad.webp",alt:"Illustrated Akarshi in a graduation cap and gown, holding her diploma",dek:"Two computer science degrees, a blog called x_plained, and one rule: if she learned it, you should get to learn it too.",w:"education",hl:"Each one,",sub:"teach one",n:"Why she started",via:'<a href="https://medium.com/@akarshijain" target="_blank" rel="noopener" style="text-decoration:underline">x_plained</a>, her blog on Medium',q:["What education means to her","Why she started x_plained"],pull:"Each one, teach one.",extra:'<div class="grads"><figure class="polaroid" style="--c:var(--sky);margin:0"><span class="tape"></span><div class="ph"><b class="deg">M.S.<i>Computer Science</i><small>Class of 2024</small></b></div><figcaption class="cap">University at Buffalo</figcaption></figure><figure class="polaroid" style="--c:var(--pink);margin:0"><span class="tape"></span><div class="ph"><b class="deg">B.Tech.<i>Computer Science</i><small>Class of 2023</small></b></div><figcaption class="cap">VIT, India</figcaption></figure></div>',bg:"var(--paper)",a2:"var(--mint)",ill:'<svg viewBox="0 0 200 200"><path d="M100 40 L185 78 L100 116 L15 78 Z" fill="#2e1426"/><path d="M55 96 V138 C75 158 125 158 145 138 V96 L100 116 Z" fill="#f4a988" stroke="#2e1426" stroke-width="5"/><path d="M178 82 V140" stroke="#5e2a4f" stroke-width="5"/><circle cx="178" cy="146" r="9" fill="#5e2a4f"/></svg>'},
+ {id:"f8",dek:"Dance socials where nobody needs experience and everyone ends up on the floor. Community, debugged.",w:"community",hl:"Where she moves",sub:"dance socials that move people",n:"She calls it",via:"Where She Moves",extra:'<div class="clip"><span class="kick">Credentials</span><b>She holds a diploma in classical dance</b><span class="proof">the school and the classical form</span></div>',bg:"var(--lemon)",a2:"var(--lemon)",ill:'<svg viewBox="0 0 200 200"><circle cx="100" cy="38" r="16" fill="#2e1426"/><path d="M100 56 C96 80 92 96 100 112 L78 160 M100 112 L128 156 M98 72 L60 50 M98 72 L140 88 L162 66" fill="none" stroke="#2e1426" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 112 C96 104 108 104 118 112 L132 140 L70 140 Z" fill="#c2385f" stroke="#2e1426" stroke-width="4"/><g fill="#f6d0d6" stroke="#2e1426" stroke-width="3"><circle cx="40" cy="120" r="8"/><circle cx="168" cy="130" r="6"/></g><path d="M30 80 q8 -10 16 0 M156 40 q8 -10 16 0" stroke="#5e2a4f" stroke-width="4" fill="none"/></svg>'},
 {id:"f9",dek:"Healing Touch and the Red Cross taught her that the best fixes aren't always written in code. Caring, but make it hands-on.",w:"giving back",hl:"First aid,",sub:"second nature",n:"Where she volunteered",via:"Healing Touch (NGO) and the Red Cross",q:["Why giving back matters to her","Her work with Healing Touch","Her time at the Red Cross","What it taught her"],bg:"var(--sky)",a2:"var(--tomato)",ill:'<svg viewBox="0 0 200 200"><path d="M100 172 C52 138 24 110 24 76 C24 50 44 32 66 32 C82 32 94 42 100 56 C106 42 118 32 134 32 C156 32 176 50 176 76 C176 110 148 138 100 172 Z" fill="#f6d0d6" stroke="#2e1426" stroke-width="6" stroke-linejoin="round"/><path d="M88 66 H112 V88 H134 V112 H112 V134 H88 V112 H66 V88 H88 Z" fill="#c2385f" stroke="#2e1426" stroke-width="5" stroke-linejoin="round"/><path d="M14 150 C40 150 56 164 72 182 M186 150 C160 150 144 164 128 182" fill="none" stroke="#5e2a4f" stroke-width="7" stroke-linecap="round"/></svg>'}
 ];
 const Q=["Why it matters","The problem","The fix","The difference"];
 $('features').outerHTML=F.map((f,i)=>`<section class="band feat${i%2?' flip':''}${f.dark?' dark':''}" id="${f.id}" data-c="${i%2?'var(--tomato)':'var(--cobalt)'}" style="--bg:${f.bg};--acc2:${f.a2};${f.fg?'--fg:'+f.fg:''}">
  <div class="wrap">
-  <div class="vis"><span class="num" aria-hidden="true">${i+1}</span><div class="torn"><div class="halftone"></div>${f.ill}<span class="proof">photo cut-out here</span></div></div>
+  <div class="vis"><span class="num" aria-hidden="true">${i+1}</span><div class="torn"><div class="halftone"></div>${f.img?'':f.ill}</div>${f.img?`<img class="pop" src="${f.img}" alt="${f.alt}" loading="lazy">`:''}</div>
   <div>
    <span class="kick"${f.dark?' style="background:var(--paper);color:var(--ink)"':''}>Feature ${i+1} of ${F.length}</span>
    <p class="care" style="margin-top:18px">She cares about <b>${f.w}</b></p>
@@ -1017,9 +1170,10 @@ const tk=topics.map(t=>`<span>${t}</span><em>and</em>`).join('');
 $('tick').innerHTML=tk+tk;
 
 const toc=[["","#grind","The daily grind","Discipline, persistence, hard work","var(--ink)"],["","#profile","Why people love working with her","Ask around","var(--lemon)"],["","#works","How she works","A recipe for a project, well done","var(--pink)"],["","#stack","Under the hood","The stack and the commit log","var(--mint)"],["","#manual","The user manual","Getting the best out of Akarshi","var(--sky)"],["","#wom","Word of mouth","Colleagues speak","var(--lilac)"],["","#overheard","Overheard at work","What she does, and how","var(--tomato)"],["","#fame","Hall of fame","Awards and honours","var(--mint)"],["","#matters","What matters","Her short list","var(--lemon)"],["","#thinks","How she thinks","Inside the thought bubbles","var(--lilac)"],["","#letter","A word from the editor","Why this issue, and the verdict","var(--sky)"],
- ...F.map(f=>["","#"+f.id,f.hl+" "+f.sub,"She cares about "+f.w,f.bg]),
- ["","#oped","Hot takes","Strong opinions, served warm","var(--pink)"],["","#archive","Paper trail","Articles, papers, projects","var(--sky)"],["","#road","Conference call","Conferences and takeaways","var(--pink)"],["","#clock","Off the clock","Fitness, dance, giving back","var(--mint)"],["","#fitness","Sweat equity","What fitness means to her","var(--tomato)"],["","#stamps","Passport stamps","India to the Bay Area, and back","var(--pink)"],["","#bay","Postcard from the Bay","A love letter to Silicon Valley","var(--lilac)"],["","#shelf","The bookshelf","Six books that stuck","var(--sky)"],["","#bloopers","Bloopers and lessons","Where it went wrong, and what she learned","var(--ink)"],["","#dish","The dish","Cravings and quick-fire questions","var(--tomato)"]].map((t,i)=>{t[0]=String(i+1).padStart(2,"0");return t});
-$('toc').innerHTML=toc.map((t,i)=>`<a href="${t[1]}" class="${[0,9,10,23].includes(i)?'big':''}" style="--c:${t[4]};${['var(--ink)','var(--cobalt)','var(--tomato)'].includes(t[4])?'color:var(--paper)':''}"><b>${t[0]}</b><span>${t[2]}</span><small>${t[3]}</small></a>`).join('');
+ ...F.map(f=>{const c=/,$/.test(f.hl);return["","#"+f.id,c?f.hl+" "+f.sub:f.hl,c?"She cares about "+f.w:f.sub[0].toUpperCase()+f.sub.slice(1),f.bg]}),
+ ["","#oped","Hot takes","Strong opinions, served warm","var(--pink)"],["","#archive","Paper trail","Articles, papers, projects","var(--sky)"],["","#road","Conference call","Conferences and takeaways","var(--pink)"],["","#clock","Off the clock","Fitness, dance, giving back","var(--mint)"],["","#fitness","Sweat equity","What fitness means to her","var(--tomato)"],["","#roots","Roots and wings","Her heritage, in her words","var(--lemon)"],["","#stamps","Passport stamps","India to the Bay Area, and back","var(--pink)"],["","#bay","Postcard from the Bay","A love letter to Silicon Valley","var(--lilac)"],["","#shelf","The bookshelf","Six books that stuck","var(--sky)"],["","#her","Proudly, a woman","What it means to her","var(--pink)"],["","#bloopers","Bloopers and lessons","Where it went wrong, and what she learned","var(--ink)"],["","#dish","The dish","Cravings and quick-fire questions","var(--tomato)"]].map((t,i)=>{t[0]=String(i+1).padStart(2,"0");return t});
+const tg=[["Up front","the heart of it",0,11],["The features","where care turns into code",11,11+F.length],["Back of the book","life off the clock",11+F.length,toc.length]];
+$('toc').innerHTML=tg.map((g,k)=>`<div class="tg" style="--rot:${[-1,.8,-.6][k]}deg"><h3><span>${g[0]}</span><i>${g[1]}</i></h3>${toc.slice(g[2],g[3]).map(t=>`<a href="${t[1]}" style="--c:${t[4]}"><b style="${['var(--ink)','var(--cobalt)','var(--tomato)'].includes(t[4])?'color:var(--paper)':''}">${t[0]}</b><span>${t[2]}</span><small>${t[3]}</small></a>`).join('')}</div>`).join('');
 
 const A=[["The owner","From blank page to pager","Design doc, test plan, launch and the 3 a.m. page. One name on all of it.","var(--lemon)"],["The writer","Thinks in full sentences","Design docs and runbooks that let a whole team move faster.","var(--pink)"],["The bridge","Brings the room along","Changes that cross a dozen teams, and the patience to land every one.","var(--mint)"],["The multiplier","Makes everyone faster","Tools, automation and AI helpers that take the tedious work off other plates.","var(--sky)"]];
 $('arch').innerHTML=A.map(a=>`<div><span class="tag" style="--c:${a[3]}">${a[0]}</span><h3>${a[1]}</h3><p>${a[2]}</p>${P}the scene that proves it</span></div>`).join('');
@@ -1042,7 +1196,7 @@ sp.addEventListener('click',()=>{const o=pile.classList.toggle('open');sp.setAtt
 const ART={"India": "<path d=\"M20 52 H80\" stroke=\"#2e1426\" stroke-width=\"3\"/><rect x=\"34\" y=\"30\" width=\"32\" height=\"22\" fill=\"#fff7ea\" stroke=\"#2e1426\" stroke-width=\"2.5\"/><path d=\"M38 31 C38 14 62 14 62 31 Z\" fill=\"#f4a988\" stroke=\"#2e1426\" stroke-width=\"2.5\"/><path d=\"M50 12 V7\" stroke=\"#2e1426\" stroke-width=\"2.5\"/><rect x=\"22\" y=\"22\" width=\"5\" height=\"30\" fill=\"#fff7ea\" stroke=\"#2e1426\" stroke-width=\"2\"/><rect x=\"73\" y=\"22\" width=\"5\" height=\"30\" fill=\"#fff7ea\" stroke=\"#2e1426\" stroke-width=\"2\"/><path d=\"M45 52 V42 a5 5 0 0 1 10 0 V52\" fill=\"#c2385f\" stroke=\"#2e1426\" stroke-width=\"2\"/>", "Singapore": "<path d=\"M10 52 H90\" stroke=\"#2e1426\" stroke-width=\"3\"/><g fill=\"#fff7ea\" stroke=\"#2e1426\" stroke-width=\"2.5\"><path d=\"M28 52 L31 20 H39 L41 52 Z\"/><path d=\"M46 52 L48 20 H56 L58 52 Z\"/><path d=\"M63 52 L65 20 H73 L75 52 Z\"/></g><path d=\"M22 16 Q50 10 82 16 L80 20 H24 Z\" fill=\"#c2385f\" stroke=\"#2e1426\" stroke-width=\"2.5\"/>", "Hong Kong": "<path d=\"M8 50 Q30 44 50 50 T92 50\" fill=\"none\" stroke=\"#5e2a4f\" stroke-width=\"3\"/><path d=\"M24 40 H78 L70 50 H32 Z\" fill=\"#f4a988\" stroke=\"#2e1426\" stroke-width=\"2.5\"/><path d=\"M40 40 V8 M60 40 V12\" stroke=\"#2e1426\" stroke-width=\"2.5\"/><path d=\"M40 10 Q28 22 40 36 Z M60 14 Q72 25 60 36 Z\" fill=\"#c2385f\" stroke=\"#2e1426\" stroke-width=\"2\"/>", "Australia": "<path d=\"M8 52 H92\" stroke=\"#5e2a4f\" stroke-width=\"3\"/><g fill=\"#fff7ea\" stroke=\"#2e1426\" stroke-width=\"2.5\"><path d=\"M20 50 Q22 26 40 18 Q34 34 36 50 Z\"/><path d=\"M34 50 Q38 22 58 14 Q50 32 52 50 Z\"/><path d=\"M50 50 Q56 26 76 22 Q68 36 70 50 Z\"/></g><rect x=\"16\" y=\"48\" width=\"64\" height=\"5\" fill=\"#f4a988\" stroke=\"#2e1426\" stroke-width=\"2\"/>", "Rome": "<path d=\"M14 52 V24 Q50 10 86 24 V52 Z\" fill=\"#f4a988\" stroke=\"#2e1426\" stroke-width=\"2.5\"/><path d=\"M14 36 Q50 24 86 36\" fill=\"none\" stroke=\"#2e1426\" stroke-width=\"2\"/><g fill=\"#5e2a4f\"><rect x=\"20\" y=\"40\" width=\"6\" height=\"12\" rx=\"3\"/><rect x=\"20\" y=\"27\" width=\"6\" height=\"8\" rx=\"3\"/><rect x=\"32\" y=\"40\" width=\"6\" height=\"12\" rx=\"3\"/><rect x=\"32\" y=\"27\" width=\"6\" height=\"8\" rx=\"3\"/><rect x=\"44\" y=\"40\" width=\"6\" height=\"12\" rx=\"3\"/><rect x=\"44\" y=\"27\" width=\"6\" height=\"8\" rx=\"3\"/><rect x=\"56\" y=\"40\" width=\"6\" height=\"12\" rx=\"3\"/><rect x=\"56\" y=\"27\" width=\"6\" height=\"8\" rx=\"3\"/><rect x=\"68\" y=\"40\" width=\"6\" height=\"12\" rx=\"3\"/><rect x=\"68\" y=\"27\" width=\"6\" height=\"8\" rx=\"3\"/></g>", "South Africa": "<circle cx=\"74\" cy=\"18\" r=\"8\" fill=\"#f4a988\" stroke=\"#2e1426\" stroke-width=\"2\"/><path d=\"M8 52 L22 30 H70 L84 52 Z\" fill=\"#5e2a4f\" stroke=\"#2e1426\" stroke-width=\"2.5\"/><path d=\"M22 30 H70\" stroke=\"#fff7ea\" stroke-width=\"3\"/><path d=\"M8 52 H92\" stroke=\"#2e1426\" stroke-width=\"3\"/>", "Columbus": "<ellipse cx=\"50\" cy=\"34\" rx=\"22\" ry=\"20\" fill=\"#7a3b1e\" stroke=\"#2e1426\" stroke-width=\"2.5\"/><ellipse cx=\"44\" cy=\"27\" rx=\"9\" ry=\"7\" fill=\"#f6ddb8\"/><path d=\"M50 12 Q56 4 64 6\" fill=\"none\" stroke=\"#2e1426\" stroke-width=\"2.5\"/>", "Bay Area": "<path d=\"M6 52 Q50 46 94 52\" fill=\"none\" stroke=\"#5e2a4f\" stroke-width=\"3\"/><g stroke=\"#c2385f\" stroke-width=\"3.5\" fill=\"none\"><path d=\"M28 50 V12 M72 50 V12\"/><path d=\"M4 30 Q28 12 28 12 Q50 42 72 12 Q96 30 96 30\"/><path d=\"M4 38 H96\"/></g><path d=\"M50 26 c-4 -6 -11 -1 -6 4 l6 5 l6 -5 c5 -5 -2 -10 -6 -4 z\" fill=\"#c2385f\" stroke=\"#2e1426\" stroke-width=\"1.5\"/>"};
 $('stampgrid').innerHTML=[["India","Home base","where it all started","var(--tomato)",1],["Singapore","Asia","",'var(--cobalt)',0],["Hong Kong","Asia","","#8e3b66",1],["Australia","Down under","","var(--tomato)",0],["Rome","Italy","","var(--cobalt)",0],["South Africa","Africa","","#8e3b66",1],["Columbus","Ohio, USA","","var(--tomato)",0],["Bay Area","California, USA","her favourite","var(--cobalt)",1]].map(t=>`<div class="stp${t[4]?' round':''}" style="--c:${t[3]}"><svg class="cut" viewBox="0 0 100 60" aria-hidden="true">${ART[t[0]]||''}</svg><small>${t[1]}</small><b>${t[0]}</b>${t[2]?`<em>${t[2]}</em>`:''}</div>`).join('');
 $('reel').innerHTML=[1,2,3].map(n=>`<article class="take"><span class="cl">Take ${n}</span><h3>${P}the blooper, in a few words</span></h3><dl><dt>What happened</dt><dd>${P}the short, honest version</span></dd><dt>The lesson</dt><dd>${P}what she does differently now</span></dd></dl></article>`).join('');
-$('pols').innerHTML=[["Fitness","var(--tomato)","the routine, the reason","#fitness"],["Dance","var(--cobalt)","where the music goes","#f8"],["Giving back","#8e3b66","where she volunteers, and why","#f9"]].map(p=>`<figure class="polaroid" style="--c:${p[1]};margin:0"><span class="tape"></span><div class="ph"><span>${p[0]}</span></div><figcaption class="cap">${p[0]}</figcaption><div class="note">${P}${p[2]}</span></div><a class="more" href="${p[3]}">her page &rarr;</a></figure>`).join('');
+$('pols').innerHTML=[["Fitness","var(--tomato)","the routine, the reason","#fitness"],["Dance","var(--cobalt)","where the music goes","#f8"],["Giving back","#8e3b66","where she volunteers, and why","#f9"],["Animals","var(--lemon)","her furry favourites","","img/ill-pup.webp"]].map(p=>`<figure class="polaroid${p[4]?' pet':''}" style="--c:${p[1]};margin:0"><span class="tape"></span><div class="ph">${p[4]?`<img src="${p[4]}" alt="Illustrated Akarshi hugging a fluffy shih tzu" loading="lazy">`:`<span>${p[0]}</span>`}</div><figcaption class="cap">${p[4]?'Animal lover':p[0]}</figcaption><div class="note">${P}${p[2]}</span></div>${p[3]?`<a class="more" href="${p[3]}">her page &rarr;</a>`:''}</figure>`).join('');
 
 $('bubs').innerHTML=[0,1,2].map(()=>`<figure class="bub" style="margin:0">${P}a few words from someone who has shipped with Akarshi</span><small>Name, role</small></figure>`).join('');
 
@@ -1074,7 +1228,6 @@ document.querySelectorAll('.bub').forEach(tape);
 const ransom=(el)=>{const t=el.dataset.ransom,fonts=["f1","f2","f3","f4","f5"],bgs=["var(--paper)","var(--pink)","var(--lemon)","var(--sky)","var(--tomato)","var(--mint)","var(--lilac)","#fff"];
  let n=0;el.innerHTML=t.split(' ').map(w=>'<span class="wd">'+[...w].map(ch=>{const i=n++;return `<span class="${fonts[(i*7+3)%5]}" style="background:${bgs[(i*5+1)%bgs.length]};rotate:${((i*37)%13-6)}deg">${ch}</span>`}).join('')+'</span>').join('');el.setAttribute('aria-label',t)};
 document.querySelectorAll('[data-ransom]').forEach(ransom);
-document.querySelectorAll('.feat .vis').forEach((v,i)=>{const m=document.createElement('span');m.className='mini';m.setAttribute('aria-hidden','true');m.textContent=['a candid shot','a small moment','a detail shot'][i%3];v.appendChild(m)});
 
 const ros=c=>`<svg class="ros" viewBox="0 0 120 140" aria-hidden="true"><path d="M40 70 L26 136 L46 122 L56 138 L62 74 Z" fill="${c}" stroke="#2e1426" stroke-width="3"/><path d="M80 70 L94 136 L74 122 L64 138 L58 74 Z" fill="${c}" stroke="#2e1426" stroke-width="3"/><g transform="translate(60 52)">${Array.from({length:12},(_,i)=>`<ellipse rx="10" ry="22" transform="rotate(${i*30}) translate(0 -22)" fill="${c}" stroke="#2e1426" stroke-width="2.5"/>`).join('')}<circle r="24" fill="#fff7ea" stroke="#2e1426" stroke-width="3"/><circle r="16" fill="none" stroke="#2e1426" stroke-width="1.5" stroke-dasharray="3 3"/></g></svg>`;
 $('ribbons').innerHTML=[["Patent pending","A one-click way to lock down a hacked computer in under 5 seconds","the story behind the idea","var(--lemon)"],["Hackathon","Honorable mention","which hackathon, what she built","var(--tomato)"],["IRIS","Selected for the IRIS competition","year, project, what it meant","var(--cobalt)"],["Dance","Diploma in classical dance","the school, the form, the years it took","var(--lilac)"]].map(r=>`<article class="rib"><span class="pin"></span>${ros(r[3])}<h3>${r[0]}</h3><p>${r[1]}</p><span class="proof">${r[2]}</span></article>`).join('');
@@ -1105,7 +1258,7 @@ SC.forEach(([id,t,draft])=>{const sec=document.getElementById(id);if(!sec)return
 /* ---------- live build: hide anything still waiting on Akarshi ---------- */
 if(document.documentElement.classList.contains('live')){
  const rm=el=>el&&el.remove();
- ['wom','oped','dish','overheard','bloopers','bay','fitness'].forEach(id=>{rm(document.getElementById(id));document.querySelectorAll(`a[href="#${id}"]`).forEach(rm)});
+ ['wom','oped','dish','overheard','bloopers','bay','fitness','roots','her'].forEach(id=>{rm(document.getElementById(id));document.querySelectorAll(`a[href="#${id}"]`).forEach(rm)});
  document.querySelectorAll('.qa .proof').forEach(p=>rm(p.closest('.qa>div')));
  document.querySelectorAll('.qa').forEach(q=>{if(!q.children.length)rm(q)});
  document.querySelectorAll('.pull .proof').forEach(p=>rm(p.closest('.pull')));
@@ -1115,7 +1268,7 @@ if(document.documentElement.classList.contains('live')){
  document.querySelectorAll('dd .proof').forEach(p=>{const dd=p.closest('dd');p.remove();
   if(!dd.textContent.trim())rm(dd.closest('div'));else dd.textContent=dd.textContent.replace(/,? and\s*$/,'').replace('Curiosity, good problems','Curiosity and good problems')});
  document.querySelectorAll('.proof').forEach(rm);
- const toc=document.getElementById('toc');if(toc)[...toc.children].forEach((a,i)=>{a.classList.toggle('big',i===0);const b=a.querySelector('b');if(b)b.textContent=String(i+1).padStart(2,'0')});
+ const toc=document.getElementById('toc');if(toc)toc.querySelectorAll('a').forEach((a,i)=>{const b=a.querySelector('b');if(b)b.textContent=String(i+1).padStart(2,'0')});
 }
 
 /* ---------- book mode ---------- */
@@ -1173,6 +1326,30 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  const i=pageOf(t);if(i<0)return;e.preventDefault();go(i);if(t!==pages[i])setTimeout(()=>t.scrollIntoView(),1000)});
 let pref=null;try{pref=localStorage.getItem('akj-mode')}catch(e){}
 if(pref!=='scroll'){body.classList.add('book');const h=location.hash.slice(1),t=h&&document.getElementById(h);cur=t?Math.max(0,pageOf(t)):0;paint()}
+// jump to any page, from any page
+const ico='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>';
+const ttl=(p,i)=>{if(i===0)return'The cover';const h=p.querySelector('h1,h2');if(!h)return'Page '+(i+1);if(h.dataset.ransom)return h.dataset.ransom;
+ if(/^f\d|^write$/.test(p.id)){let m='',sub='';h.childNodes.forEach(n=>{if(n.nodeType===1&&/^(I|EM|SPAN|SMALL)$/.test(n.tagName))sub+=n.textContent;else if(n.nodeName!=='BR')m+=n.textContent});m=m.replace(/\s+/g,' ').trim();if(m.endsWith(','))m+=' '+sub.trim();return m}
+ return h.textContent.replace(/\s+/g,' ').trim()};
+const jump=document.createElement('div');jump.className='jump';jump.setAttribute('role','dialog');jump.setAttribute('aria-modal','true');jump.setAttribute('aria-label','Jump to any page');
+const fi=pages.findIndex(p=>p.id==='f1'),la=pages.findIndex(p=>p.id==='f9');
+const grp=[['Up front','the heart of it',0,fi],['The features','where care turns into code',fi,la+1],['Back of the book','life off the clock',la+1,total()]];
+jump.innerHTML='<div class="jp"><button class="jx" aria-label="Close">×</button><div class="jh"><b>Jump to any page</b><i>pick a page, any page</i></div><div class="jc">'+
+ grp.map(([g,sub,a,b])=>'<div class="jg"><h3>'+g+'</h3>'+pages.slice(a,b).map((p,k)=>'<a href="#" data-i="'+(a+k)+'"><span>'+String(a+k+1).padStart(2,'0')+'</span>'+ttl(p,a+k)+'</a>').join('')+'</div>').join('')+'</div></div>';
+body.appendChild(jump);
+let lastFocus=null;
+const curIdx=()=>{if(body.classList.contains('book'))return cur;let best=0;const y=innerHeight*.4;pages.forEach((p,i)=>{if(p.offsetParent!==null&&p.getBoundingClientRect().top<=y)best=i});return best};
+const openJ=()=>{const c=curIdx();jump.querySelectorAll('a').forEach(a=>{const on=+a.dataset.i===c;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ lastFocus=document.activeElement;jump.classList.add('open');(jump.querySelector('a.on')||jump.querySelector('a')).focus({preventScroll:true});const on=jump.querySelector('a.on');if(on)on.scrollIntoView({block:'nearest'})};
+const closeJ=()=>{jump.classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})};
+jump.addEventListener('click',e=>{if(e.target===jump||e.target.closest('.jx')){closeJ();return}const a=e.target.closest('a[data-i]');if(!a)return;e.preventDefault();e.stopPropagation();
+ const i=+a.dataset.i;jump.classList.remove('open');if(body.classList.contains('book'))go(i,Math.abs(i-cur)>3);else pages[i].scrollIntoView({behavior:reduce?'auto':'smooth'})});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&jump.classList.contains('open'))closeJ();});
+const hb=document.createElement('button');hb.className='jbtn';hb.innerHTML=ico+'All pages';hb.setAttribute('aria-label','Jump to any page');hb.onclick=openJ;hdr.querySelector('.wrap').insertBefore(hb,mb);
+const bj=document.createElement('button');bj.className='jb';bj.innerHTML=ico+'<span>Pages</span>';bj.setAttribute('aria-label','Jump to any page');bj.onclick=openJ;bar.insertBefore(bj,bar.querySelector('.mode'));
+pg.setAttribute('role','button');pg.setAttribute('tabindex','0');pg.title='Jump to any page';pg.onclick=openJ;
+// on phones, Menu opens the full page list
+mb.onclick=()=>openJ();
 window.__book={go,pages,get cur(){return cur}};
 })();
 
